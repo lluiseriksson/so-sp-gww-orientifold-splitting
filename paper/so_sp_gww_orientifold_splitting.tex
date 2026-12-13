@@ -1,0 +1,767 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\spalg}{\mathfrak{sp}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\GWW}{\mathrm{GWW}}
+\newcommand{\Jac}{\mathrm{Jac}}
+\newcommand{\BG}{\mathrm{BG}}
+\newcommand{\class}{\mathrm{class}}
+\newcommand{\full}{\mathrm{full}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\std}{\mathbf{std}}
+\newcommand{\adj}{\mathbf{adj}}
+
+\title{\textbf{Exact Parity-Resolved $\mathfrak{su}(2)$--Jacobi Duality, Langevin Spectral-Gap Splitting Across the Gross--Witten--Wadia Transition, and Class-to-Non-Class Level Crossing for Single-Plaquette and $2\mathrm{D}$ Open-Boundary $\mathrm{SO}(N)$ and $\mathrm{Sp}(n)$ Gauge Models}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the planar 't~Hooft limit $\beta = \frac{\lambda}{2} N$ ($\lambda \ge 0$), the single-plaquette Wilson lattice Yang--Mills measures $d\mu_{G,\beta}(U) \propto \exp(\beta \RePart\Tr U)\,dU$ on the orthogonal groups $\SO(2n)$, $\SO(2n+1)$ ($N = 2n, 2n+1$) and the compact symplectic group $\Sp(n) = \mathrm{USp}(2n)$ ($N = 2n$) are equilibrium-equivalent: they share the identical planar free energy, eigenvalue density, and third-order Gross--Witten--Wadia (GWW) phase transition at $\lambda_{\GWW} = 1$. Whereas static planar orientifold equivalence governs equilibrium free energies and $C$-even Wilson loops, we prove that the $O(N)$ spectral gap $\lambda_1(G; \beta)$ of the reversible Hilbert--Schmidt Langevin generator splits sharply between $\Sp(n)$ and $\SO(N)$ at and above $\lambda_{\GWW} = 1$, establishing four self-contained theorems:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Exact Parity-Resolved $\su(2)$--Jacobi Duality and Negative-Dimension Shift (Theorem~\ref{thm:duality}):} Under the unified Hilbert--Schmidt metric $-\Tr(XY)$, the Witten-conjugated class-function generator $-2\calL_{G,\beta}|_{L^2_{\class}}$ reduces unitarily to $n$ non-interacting $1\mathrm{D}$ fermions governed by the Whittaker--Hill operator $h_{2\beta, M_G} = -\partial_\theta^2 + \beta^2\sin^2\theta - \beta M_G\cos\theta$ at the exact negative-dimension-shifted rank $M_{\SO(N)} = N - 1$ versus $M_{\Sp(n)} = N + 1$ ($N \mapsto -N$). Because reflection $\theta \mapsto -\theta$ acts on the quasi-exactly solvable $\su(2)$ Lipkin--Meshkov--Glick basis with alternating sign $(-1)^{M_G - 1}$, both $\SO(2n)$ and $\SO(2n+1)$ fill the even ($+P$) Fermi sea $H_{\mathrm{in}}^+(2\beta, M_G)$, whereas $\Sp(n)$ fills the odd ($-P$) Fermi sea $H_{\mathrm{in}}^-(2\beta, 2n+1)$. A parity-projected integral intertwining kernel proves that the excited continuum is simple and isospectral to $H_{\mathrm{out}}^{\Jac}(2\beta, M_G)$ for all three families.
+  \item \emph{Universal Non-Class Angular Casimir Floor Trichotomy (Theorem~\ref{thm:casimir}):} For every smooth adjoint-invariant probability measure $\mu$ on $G$, the complement $L^2_{\class}(G, \mu)^\perp$ obeys the universal root-lattice floors $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n); \mu) \ge \frac{N-2}{4}$ ($n \ge 2$, governed by $\adj$), $\lambda_1^{\mathrm{non\text{-}class}}(\Sp(n); \mu) \ge \frac{N}{4}$ ($n \ge 2$, governed by $\Lambda^2_0$ with $C_2(\Lambda^2_0) = 2n < C_2(\adj) = 2n+2$), and $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n+1); \mu) \ge \frac{N-1}{8}$ ($n \ge 1$, trivial center $\implies$ governed by $\std$, sharp on $\SO(3)$).
+  \item \emph{Dynamical Breakdown of Planar Orientifold Equivalence and Dual Double-Scaling Curves (Theorem~\ref{thm:orientifold}):} Under $\beta = \frac{\lambda}{2} N$: in strong coupling ($\lambda \in [0, 1)$), $\lambda_1^{\class}/N \to \frac{1}{2}\sqrt{1 - \lambda^2}$ for all three families (ratio $\Sp/\SO \to 1$); in weak coupling ($\lambda > 1$), $\lambda_1^{\class}(\SO(N))/N \to \frac{1}{2}\sqrt{\lambda(\lambda - 1)}$ whereas $\lambda_1^{\class}(\Sp(n))/(2n) \to \sqrt{\lambda(\lambda - 1)}$ (exact $2\times$ splitting). Across the critical window $\lambda = 1 + s N^{-2/3}$, the full spectral gaps converge to two distinct universal curves $\Gamma_{\SO}(s) = \frac{1}{2}(E_0(H_{\mathrm{in}}^{\mathrm{lim}}(s)) + E_0(H_{2\mathrm{D}}^{\rad}(s)))$ and $\Gamma_{\Sp}(s) = \frac{1}{2}(E_1(H_{\mathrm{in}}^{\mathrm{lim}}(s)) + E_0(H_{2\mathrm{D}}^{\rad}(s)))$ with three certified inversions: super-factor-$2$ critical ratio $c_{\Sp}/c_{\SO} = 2.079526365848\ldots > 2$ and non-monotonic overshoot $\Gamma_{\Sp}(1)/\Gamma_{\SO}(1) = 2.316574812805\ldots$; reversed strong-vs.-weak phase asymmetry ($\sqrt{2}:1$ for $\SO$ vs.\ $1:\sqrt{2}$ for $\Sp$); and opposite-side critical dips ($\Gamma_{\SO}(3/10) = 0.496266285290\ldots < \frac{1}{2} < c_{\SO}$ on the weak side vs.\ $\Gamma_{\Sp}(-1) = 0.997038193995\ldots < 1 < c_{\Sp}$ on the strong side).
+  \item \emph{Exact Adjoint Dirichlet Identity, Unconditional $\Sp(n)$ Class-to-Non-Class Level Crossing, and $2\mathrm{D}$ Open-Boundary Transfer (Theorem~\ref{thm:crossing}):} For the strictly non-class observable $F_{\adj}(U) := \frac{1}{2}(U - U^\dagger) \in \g$, we prove the exact negative-dimension-dual identity $\sum_\alpha \|L_{E_\alpha} F_{\adj}(U)\|_{\HS}^2 = \frac{1}{4}(N(N \mp 2) + (\RePart\Tr U)^2)$ ($-$ for $\SO(N)$, $+$ for $\Sp(n)$) and finite-$N$ Schwinger--Dyson identity $\beta\,\mathbb{E}[\|F_{\adj}\|_{\HS}^2] = \frac{N \mp 1}{2}\mathbb{E}[\RePart\Tr U]$. Consequently, while $\lambda_1^{\full}(\Sp(n)) = \lambda_1^{\class}(\Sp(n))$ throughout the critical window $(\frac{\sqrt{3}}{2}, \frac{2+\sqrt{5}}{4})$, for every $\lambda > \lambda_\times^{\Sp} = 1.42742953\ldots$ the slowest Langevin mode of $\Sp(n)$ is strictly non-class, with $\limsup \lambda_1^{\full}(\Sp(n))/\lambda_1^{\class}(\Sp(n)) \le \frac{8\lambda^2 - 4\lambda + 1}{8(2\lambda - 1)\sqrt{\lambda(\lambda - 1)}} \to \frac{1}{2}$ as $\lambda \to \infty$. On $2\mathrm{D}$ open-boundary boxes $\Lambda_L^2 = [0, L]^2$ at fixed $L$, middle-row axial-gauge transfer gives $\lambda_1^{\mathrm{gauge\text{-}inv}}(\Lambda_L^2; G; \beta) \ge \frac{2}{\lceil L/2\rceil(\lceil L/2\rceil + 1)}\lambda_1^{\full}(G; \beta)$, yielding fixed-$L$ large-$N$ lower bounds $\Omega(N/L^2)$ for $\lambda \ne 1$ and $\Omega(N^{2/3}/L^2)$ at $\lambda = 1$ (non-uniform as $L \to \infty$).
+\end{enumerate}
+All proofs are established mathematically in Sections~2--5; a companion MIT repository supplies an $\mathrm{AST}=(0,0,0)$ $65$-digit \texttt{mpmath.iv} Bazley--Temple certifier (radii down to $9.6\times 10^{-36}$), $38/38$ \texttt{pytest -W error} checks, and $19$ lightweight pure-\texttt{Init} Lean~4.36.0 algebraic helper lemmas audited to depend only on $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Planar equivalence across the classical compact Lie groups $\U(N)$, $\SO(N)$, and $\Sp(n) = \mathrm{USp}(2n)$ ($N = 2n$) is one of the foundational organizing principles of large-$N$ gauge theory and random matrix theory. Already in the early $1/N$ topological expansion of Cicuta~\cite{Cicuta1982}, the negative-dimension duality $\Sp(n) \leftrightarrow \SO(-2n)$ of Mkrtchyan~\cite{Mkrtchyan1981} and Cvitanovi\'c--Kennedy~\cite{CvitanovicKennedy1982}, and the Toeplitz--Hankel determinantal analysis of Baik and Rains~\cite{BaikRains2001}, it was established that the single-plaquette Wilson lattice Yang--Mills measures $d\mu_{G,\beta}(U) \propto \exp(\beta\RePart\Tr U)\,dU$ on $\SO(2n)$, $\SO(2n+1)$, and $\Sp(n)$ share the exact same planar free energy $\frac{1}{N^2}\ln Z_G(\frac{\lambda}{2} N) \to \frac{1}{2} F_{\GWW}(\lambda)$, equilibrium eigenvalue density $\rho_\lambda(\theta)$, and third-order Gross--Witten--Wadia (GWW) phase transition~\cite{GrossWitten1980,Wadia1980} at $\lambda_{\GWW} = 1$. In continuum gauge theories, \"Unsal and Yaffe~\cite{UnsalYaffe2006} showed that static large-$N$ orientifold equivalence can fail when discrete symmetries break spontaneously. Here we uncover an even sharper, purely \emph{dynamical} breakdown of planar orientifold equivalence that occurs in reversible Langevin dynamics even while all static equilibrium observables remain identical to leading order in $1/N$.
+
+Our analysis sits at the intersection of classical Dyson Brownian motion and heat-kernel dynamics on compact Lie groups~\cite{Dyson1962,MenottiOnofri1981,LevyMaida2010}, free-fermion formulations of $2\mathrm{D}$ gauge models~\cite{Wadia1980,MinahanPolychronakos1993,Douglas1995}, quasi-exactly solvable $\su(2)$ spin--Schr\"odinger dualities~\cite{LipkinMeshkovGlick1965,Razavy1980,Turbiner1988,UlyanovZaslavskii1992}, and recent rigorous progress on stochastic quantization mass gaps, area laws, and fixed-coupling $2\mathrm{D}$ log-Sobolev inequalities~\cite{ShenZhuZhu2023,CaoNissimSheffield2025,Nissim2025,PiazzaShen2026}. (For related background context on static $\SO/\Sp$ enclosures, $\SU(N)$ multi-plaquette tunneling, and the unitary $\U(N)$ spectral gap, see~\cite{ErikssonSOSpStatic,ErikssonCycle43,ErikssonCycle44}; all proofs in the present manuscript are completely self-contained and do not depend on those preprints.)
+
+When one passes from the unitary family $A_{N-1} = \U(N)$ to the non-unitary classical families $D_n = \SO(2n)$, $B_n = \SO(2n+1)$, and $C_n = \Sp(n)$, three genuinely new structural phenomena emerge that have no counterpart in $\U(N)$:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Parity selection splits $\Sp(n)$ from $\SO(N)$:} Although all three groups reduce to the same $1\mathrm{D}$ Whittaker--Hill operator $h_{2\beta, M_G}$ at the negative-dimension-shifted ranks $M_{\SO(N)} = N - 1$ and $M_{\Sp(n)} = N + 1$, the reflection $\theta \mapsto -\theta$ acts on the $\su(2)$ Lipkin--Meshkov--Glick (LMG) basis with the alternating sign $(-1)^{M_G - 1}$. Consequently, both $\SO(2n)$ and $\SO(2n+1)$ populate the even ($+P$) Fermi sea, whereas $\Sp(n)$ populates the odd ($-P$) Fermi sea. In the strong-coupling double well ($\lambda < 1$), the even and odd top Fermi levels are exponentially degenerate, preserving orientifold equivalence ($\Sp/\SO \to 1$). Above $\lambda_{\GWW} = 1$, the double well merges into a single harmonic well whose odd first excited state sits $3\times$ higher than its even ground state, shattering orientifold equivalence by an exact factor of $2$ in weak coupling ($\Sp/\SO \to 2$), by $c_{\Sp}/c_{\SO} = 2.079526365848\ldots > 2$ at criticality (overshooting $2.316574812805\ldots$ at $s = 1$), reversing the strong-vs.-weak phase asymmetry from $\sqrt{2}:1$ to $1:\sqrt{2}$, and flipping the critical dip from the weak side ($s > 0$) to the strong side ($s < 0$).
+  \item \emph{Root-lattice trichotomy governs non-class modes:} The universal floor $\lambda_1^{\mathrm{non\text{-}class}}(G; \mu)$ splits into three regimes according to the minimal nonzero root-lattice Casimir: $\adj$ on $\SO(2n)$ ($\frac{N-2}{4}$), the traceless antisymmetric irrep $\Lambda^2_0$ (below $\adj$) on $\Sp(n)$ ($\frac{N}{4}$), and the vector irrep $\std$ (trivial center $Z(\SO(2n+1)) = \{I\}$) on $\SO(2n+1)$ ($\frac{N-1}{8}$, sharp on $\SO(3)$).
+  \item \emph{Unconditional class-to-non-class level crossing in $\Sp(n)$:} Because $\lambda_1^{\class}(\Sp(n); \lambda n)/(2n) = \sqrt{\lambda(\lambda - 1)} \sim \lambda$ is doubled while the non-class adjoint mode $F_{\adj}(U) = \frac{1}{2}(U - U^\dagger)$ obeys the exact Rayleigh quotient ceiling $\frac{8\lambda^2 - 4\lambda + 1}{8(2\lambda - 1)} \sim \frac{1}{2}\lambda$, the full spectral gap of $\Sp(n)$ switches unconditionally from class-dominated near $\lambda = 1$ to strictly non-class-dominated for every $\lambda > \lambda_\times^{\Sp} = 1.42742953\ldots$, with $\lambda_1^{\full}/\lambda_1^{\class} \to \frac{1}{2}$ as $\lambda \to \infty$.
+\end{enumerate}
+
+\subsection{Setup and Unified Hilbert--Schmidt Conventions}
+
+For $G \in \{\SO(2n), \SO(2n+1), \Sp(n)\}$ embedded in its defining $N$-dimensional matrix representation ($N = 2n$ for $\SO(2n)$ and $\Sp(n) = \{U \in \U(2n) : U^T J U = J\}$ with $J = \begin{psmallmatrix}0 & I_n \\ -I_n & 0\end{psmallmatrix}$; $N = 2n+1$ for $\SO(2n+1)$), equip the Lie algebra $\g$ with the unified Hilbert--Schmidt inner product $\langle X, Y\rangle_{\HS} := \Tr(X^\dagger Y) = -\Tr(XY)$ and induced bi-invariant Riemannian metric. For an orthonormal basis $\{E_\alpha\}_{\alpha=1}^{\dim G}$ of $\g$, left-invariant derivatives are $(L_{E_\alpha} f)(U) := \frac{d}{dt}\big|_{t=0} f(U e^{t E_\alpha})$, $\|\nabla_G f(U)\|_{\HS}^2 := \sum_{\alpha=1}^{\dim G} |L_{E_\alpha} f(U)|^2$, and $\Delta_G := \sum_{\alpha=1}^{\dim G} L_{E_\alpha}^2$. Under this normalization, $\sum_\alpha E_\alpha^2 = -C_2(\mathbf{fund}) I_N$ with $C_2(\mathbf{fund}) = \frac{\dim G}{N} = \frac{N-1}{2}$ for $\SO(N)$ and $\frac{N+1}{2} = \frac{2n+1}{2}$ for $\Sp(n)$.
+
+For $\beta \ge 0$, the single-plaquette Wilson probability measure with respect to normalized Haar measure $dU$ is $d\mu_{G,\beta}(U) := Z_G(\beta)^{-1}\exp(\beta\RePart\Tr U)\,dU$. The reversible Langevin Dirichlet form and generator are
+\begin{equation}\label{eq:dirichlet}
+  \calE_{G,\beta}(f, f) := \int_G \|\nabla_G f(U)\|_{\HS}^2\,d\mu_{G,\beta}(U),
+  \qquad
+  \calL_{G,\beta} f := \Delta_G f + \beta\langle \nabla_G \RePart\Tr U, \nabla_G f\rangle_{\HS},
+\end{equation}
+self-adjoint on $L^2(G, \mu_{G,\beta})$. Because $\mu_{G,\beta}$ is adjoint-invariant, $L^2(G, \mu_{G,\beta}) = L^2_{\class}(G, \mu_{G,\beta}) \oplus L^2_{\class}(G, \mu_{G,\beta})^\perp$ decomposes $\calL_{G,\beta}$ orthogonally, so
+\begin{equation}\label{eq:full-gap-split}
+  \lambda_1^{\full}(G; \beta) \;=\; \min\!\bigl(\lambda_1^{\class}(G; \beta),\; \lambda_1^{\mathrm{non\text{-}class}}(G; \beta)\bigr).
+\end{equation}
+
+\subsection{Statements of the Four Main Theorems}
+
+For $M \in \N_{\ge 1}$ and $\tilde{\beta} \ge 0$, let $h_{\tilde{\beta}, M} := -\partial_\theta^2 + \frac{\tilde{\beta}^2}{4}\sin^2\theta - \frac{\tilde{\beta} M}{2}\cos\theta$ act on $L^2_{\mathrm{bc}(M)}(S^1)$ ($2\pi$-periodic for odd $M$, $2\pi$-antiperiodic for even $M$). Let $H_{\mathrm{in}}(\tilde{\beta}, M) := J_z^2 + \tilde{\beta} J_x$ denote the $M \times M$ symmetric tridiagonal spin-$j$ ($j = \frac{M-1}{2}$) LMG matrix with diagonal $(k - \frac{M-1}{2})^2$ and off-diagonal $\frac{\tilde{\beta}}{2}\sqrt{(k+1)(M-1-k)}$ ($0 \le k \le M-2$), commuting with the reflection involution $(Pc)_k := c_{M-1-k}$, and let $H_{\mathrm{in}}^\pm(\tilde{\beta}, M)$ denote its restriction to the $\pm 1$ eigenspace of $P$. Let $H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M)$ be the Friedrichs self-adjoint extension on $L^2([0,1], x^M dx)$ of the Jacobi Sturm--Liouville operator
+\begin{equation}\label{eq:H-out-jac}
+  H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M) \;:=\; -\frac{1}{x^M}\frac{d}{dx}\!\left(x^{M+1}(1-x)\frac{d}{dx}\right) + \frac{(M+1)^2}{4} + \frac{\tilde{\beta}^2}{4} x.
+\end{equation}
+
+\begin{theorem}[Exact Parity-Resolved $\su(2)$--Jacobi Duality and Negative-Dimension Shift]\label{thm:duality}
+Let $n \ge 1$ and $\beta \ge 0$, set $\tilde{\beta} := 2\beta$, and associate to each classical family its shifted rank $M_G$, boundary condition, $\theta$-parity, and LMG reflection parity $\varepsilon_G \in \{+, -\}$ by
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group $G$ & Root system & $N = \dim(\mathbf{fund})$ & Shift $M_G$ & $1\mathrm{D}$ space $\mathcal{H}_G \subset L^2_{\mathrm{bc}(M_G)}(S^1)$ & LMG parity $\varepsilon_G$ \\
+\midrule
+$\SO(2n)$ & $D_n$ & $2n$ & $2n - 1 = N - 1$ & $L^2_{\mathrm{even},\,\mathrm{per}}(S^1)$ & $+1$ (even) \\
+$\SO(2n+1)$ & $B_n$ & $2n+1$ & $2n = N - 1$ & $L^2_{\mathrm{odd},\,\mathrm{antiper}}(S^1)$ & $+1$ (even) \\
+$\Sp(n)$ & $C_n$ & $2n$ & $2n + 1 = N + 1$ & $L^2_{\mathrm{odd},\,\mathrm{per}}(S^1)$ & $-1$ (odd) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Free-fermion reduction:} For $B_n = \SO(2n+1)$ and $C_n = \Sp(n)$, the Weyl--Witten isometry $\mathcal{U}_G$ maps $-2\calL_{G,\beta}|_{L^2_{\class}}$ unitarily to $\sum_{a=1}^n h_{2\beta, M_G}(\theta_a) - E_{\mathrm{GS}}(G, \beta)$ on $\bigwedge^n \mathcal{H}_G$. For $D_n = \SO(2n)$, the outer reflection $\sigma: \theta_n \mapsto -\theta_n$ splits $L^2_{\class}(\SO(2n), \mu_{D_n,\beta}) = L^2_{\class,+}(\SO(2n)) \oplus L^2_{\class,-}(\SO(2n))$, and $\mathcal{U}_{D_n}$ maps $-2\calL_{D_n,\beta}$ unitarily to $\sum_{a=1}^n h_{2\beta, 2n-1}(\theta_a) - E_{\mathrm{GS}}(D_n, \beta)$ acting on the orthogonal direct sum $\bigl(\bigwedge^n L^2_{\mathrm{even},\,\mathrm{per}}(S^1)\bigr) \oplus \bigl(\bigwedge^n L^2_{\mathrm{odd},\,\mathrm{per}}(S^1)\bigr)$, with the constant ground state in $L^2_{\class,+}$. In all cases, $E_{\mathrm{GS}}(G, \beta) = \sum_{j=0}^{n-1} E_j^G$ is the sum of the $n$ lowest eigenvalues of $h_{2\beta, M_G}|_{\mathcal{H}_G}$.
+  \item \emph{Parity-resolved Fermi sea and folded tridiagonal representation:} The $n$ lowest eigenvalues of $h_{2\beta, M_G}|_{\mathcal{H}_G}$ coincide with $\Spec(H_{\mathrm{in}}^{\varepsilon_G}(2\beta, M_G))$, represented explicitly by an exact $n \times n$ symmetric tridiagonal matrix with parity-resolved trace sum rules
+  \begin{align*}
+    \Tr\bigl(H_{\mathrm{in}}^+(2\beta, 2n-1)\bigr) &= \frac{n(n-1)(2n-1)}{6}, &
+    \Tr\bigl(H_{\mathrm{in}}^-(2\beta, 2n+1)\bigr) &= \frac{n(n+1)(2n+1)}{6}, \\
+    \Tr\bigl(H_{\mathrm{in}}^+(2\beta, 2n)\bigr) &= \frac{n(4n^2-1)}{12} + \beta n,
+  \end{align*}
+  where the $+\beta n$ boundary trace for $B_n = \SO(2n+1)$ cancels the $-\beta n$ shift from $\prod_a \sin(\theta_a/2)$ identically, leaving $E_{\mathrm{GS}}(D_n, \beta) = 2E_{\mathrm{vac}}(D_n)$, $E_{\mathrm{GS}}(C_n, \beta) = 2E_{\mathrm{vac}}(C_n)$, and $E_{\mathrm{GS}}(B_n, \beta) - \beta n = 2E_{\mathrm{vac}}(B_n)$ independent of $\beta$.
+  \item \emph{Simple Jacobi excited continuum:} For every $\beta > 0$, the parity-projected integral intertwining kernels $\calT_{2\beta, M_G}^{\mathrm{even}} := \RePart \calT_{2\beta, M_G}$ (for $D_n$ on $L^2_{\mathrm{even},\,\mathrm{per}}$) and $\calT_{2\beta, M_G}^{\mathrm{odd}} := \ImPart \calT_{2\beta, M_G}$ (for $B_n, C_n$ and for $D_n$ on $L^2_{\mathrm{odd},\,\mathrm{per}}$) map $L^2([0,1], x^{M_G} dx)$ injectively with dense range into the orthogonal complement of $\calV_{M_G}$ in each parity sector (and at $\beta = 0$ isospectrality holds directly by Fourier/Jacobi diagonalization), proving that every excited $1$-particle eigenvalue $E_{n+r}^G = \mu_r(2\beta, M_G)$ ($r \ge 0$) in $\mathcal{H}_G$ is simple and equals the $r$-th eigenvalue of $H_{\mathrm{out}}^{\Jac}(2\beta, M_G)$.
+  \item \emph{Exact finite-$n$ spectral gap:} For $D_n = \SO(2n)$, the $\mathrm{O}(2n)$-odd sector $L^2_{\class,-}$ has lowest eigenvalue $\frac{1}{2}\lambda_{\min}(H_{\mathrm{out}}^{\Jac}(2\beta, 2n-1))$, which strictly exceeds the $L^2_{\class,+}$ gap for every $n \ge 2$ and equals it for $n = 1$ (where every excited class eigenvalue on $\SO(2)$ is $2$-fold degenerate for all $\beta \ge 0$). Hence for every $n \ge 1$ and $\beta \ge 0$,
+  \begin{equation}\label{eq:exact-gap-BCD}
+    \lambda_1^{\class}(G; \beta) \;=\; \frac{1}{2}\Bigl(\lambda_{\min}\bigl(H_{\mathrm{out}}^{\Jac}(2\beta, M_G)\bigr) - \lambda_{\max}\bigl(H_{\mathrm{in}}^{\varepsilon_G}(2\beta, M_G)\bigr)\Bigr),
+  \end{equation}
+  attained by a simple first excited class eigenfunction for all $B_n, C_n$ ($n \ge 1$) and $D_n$ ($n \ge 2$), with exact Haar values $\lambda_1^{\class}(\SO(N); 0) = \frac{N-1}{2}$ and $\lambda_1^{\class}(\Sp(n); 0) = \frac{N+1}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Non-Class Angular Casimir Floor Trichotomy]\label{thm:casimir}
+For every adjoint-invariant probability measure $\mu$ on $G$ whose reversible Dirichlet form $\calE_\mu(f) = \int_G \|\nabla_G f\|_{\HS}^2\,d\mu$ is defined on $C^\infty(G)$:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Even orthogonal $D_n = \SO(2n)$ ($n \ge 2$):} $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n); \mu) \ge \frac{1}{4} C_2(\adj) = \frac{n - 1}{2} = \frac{N - 2}{4}$.
+  \item \emph{Symplectic $C_n = \Sp(n)$:} $\lambda_1^{\mathrm{non\text{-}class}}(\Sp(n); \mu) \ge \frac{1}{4} C_2(\Lambda^2_0) = \frac{n}{2} = \frac{N}{4}$ for $n \ge 2$ (where $C_2(\Lambda^2_0) = 2n < C_2(\adj) = 2n+2$), and $\lambda_1^{\mathrm{non\text{-}class}}(\Sp(1); \mu) \ge \frac{1}{4} C_2(\adj) = 1$.
+  \item \emph{Odd orthogonal $B_n = \SO(2n+1)$ ($n \ge 1$):} Because $Z(\SO(2n+1)) = \{I_{2n+1}\}$ is trivial, the root lattice contains the vector representation $\std$, yielding $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n+1); \mu) \ge \frac{1}{4} C_2(\std) = \frac{n}{4} = \frac{N - 1}{8}$ (half of the $D_n$ asymptotic floor, and sharp on $\SO(3)$ along smooth radial measures concentrating on thin shells $|\theta - (\pi - \varepsilon)| < \delta$ with $0 < \delta \ll \varepsilon \to 0^+$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Langevin Spectral-Gap Splitting Across $\lambda_{\GWW} = 1$ and Dual Double-Scaling Curves]\label{thm:orientifold}
+Under the planar 't~Hooft scaling $\beta = \frac{\lambda}{2} N$ ($N = 2n$ for $\SO(2n), \Sp(n)$; $N = 2n+1$ for $\SO(2n+1)$):
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Strong-coupling phase ($\lambda \in [0, 1)$) — orientifold equivalence holds:}
+  \begin{equation}\label{eq:phase-strong}
+    \lim_{N\to\infty}\frac{\lambda_1^{\class}(\SO(N); \frac{\lambda}{2}N)}{N}
+    \;=\; \lim_{n\to\infty}\frac{\lambda_1^{\class}(\Sp(n); \lambda n)}{2n}
+    \;=\; \frac{1}{2}\sqrt{1 - \lambda^2},
+  \end{equation}
+  so the $\Sp/\SO$ class-gap ratio converges to $1$.
+  \item \emph{Weak-coupling phase ($\lambda > 1$) — exact $2\times$ dynamical splitting:}
+  \begin{equation}\label{eq:phase-weak}
+    \lim_{N\to\infty}\frac{\lambda_1^{\class}(\SO(N); \frac{\lambda}{2}N)}{N} \;=\; \frac{1}{2}\sqrt{\lambda(\lambda - 1)},
+    \qquad
+    \lim_{n\to\infty}\frac{\lambda_1^{\class}(\Sp(n); \lambda n)}{2n} \;=\; \sqrt{\lambda(\lambda - 1)},
+  \end{equation}
+  so the $\Sp/\SO$ class-gap ratio converges to $2$. By Theorem~\ref{thm:casimir}, the full gap equals $\lambda_1^{\class}$ identically for all sufficiently large $N$ throughout the three distinct critical windows: $\lambda \in (\frac{\sqrt{3}}{2}, \frac{1+\sqrt{2}}{2})$ for $\SO(2n)$, $\lambda \in (\frac{\sqrt{15}}{4}, \frac{2+\sqrt{5}}{4})$ for $\SO(2n+1)$, and $\lambda \in (\frac{\sqrt{3}}{2}, \frac{2+\sqrt{5}}{4})$ for $\Sp(n)$.
+  \item \emph{Critical double-scaling window ($\lambda = 1 + s N^{-2/3}$, $s \in \R$) — dual universal curves and three inversions:} For every $s \in \R$, the full single-plaquette spectral gaps satisfy
+  \begin{align}
+    \lim_{N\to\infty}\frac{\lambda_1^{\full}(\SO(N); \frac{1 + s N^{-2/3}}{2} N)}{N^{2/3}}
+    &= \Gamma_{\SO}(s) := \frac{1}{2}\Bigl(E_0\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr) + E_0\bigl(H_{2\mathrm{D}}^{\rad}(s)\bigr)\Bigr), \label{eq:gamma-so} \\
+    \lim_{n\to\infty}\frac{\lambda_1^{\full}(\Sp(n); (1 + s (2n)^{-2/3}) n)}{(2n)^{2/3}}
+    &= \Gamma_{\Sp}(s) := \frac{1}{2}\Bigl(E_1\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr) + E_0\bigl(H_{2\mathrm{D}}^{\rad}(s)\bigr)\Bigr), \label{eq:gamma-sp}
+  \end{align}
+  where $H_{\mathrm{in}}^{\mathrm{lim}}(s) = -\partial_v^2 + \frac{v^4}{16} + \frac{s}{4} v^2$ on $L^2(\R)$ and $H_{2\mathrm{D}}^{\rad}(s) = -\partial_w(w\partial_w) + \frac{1}{4}(w-s)^2$ on $L^2([0,\infty), dw)$. At $s = 0$,
+  \begin{align}
+    c_{\SO} &= 2^{-7/3}\!\Bigl[E_0(-\partial_x^2 + x^4) + E_0(-\partial_y^2 + 4y^4 - 2y)\Bigr] = 0.503506121330\ldots, \label{eq:c-so}\\
+    c_{\Sp} &= 2^{-7/3}\!\Bigl[E_1(-\partial_x^2 + x^4) + E_0(-\partial_y^2 + 4y^4 - 2y)\Bigr] = 1.047054254673\ldots, \label{eq:c-sp}
+  \end{align}
+  exhibiting three certified inversions: (a) super-factor-$2$ ratio $c_{\Sp}/c_{\SO} = 2.079526365848\ldots > 2$ and non-monotonic overshoot $\Gamma_{\Sp}(1)/\Gamma_{\SO}(1) = 2.316574812805\ldots > c_{\Sp}/c_{\SO}$; (b) reversed phase asymmetry ($\Gamma_{\SO}(s) \sim \frac{1}{\sqrt{2}}\sqrt{|s|}$ as $s \to -\infty$ vs.\ $\frac{1}{2}\sqrt{s}$ as $s \to +\infty$, ratio $\sqrt{2}:1$, whereas $\Gamma_{\Sp}(s) \sim \frac{1}{\sqrt{2}}\sqrt{|s|}$ as $s \to -\infty$ vs.\ $\sqrt{s}$ as $s \to +\infty$, ratio $1:\sqrt{2}$); and (c) opposite-side critical dips: $\Gamma_{\SO}(3/10) = 0.496266285290\ldots < \frac{1}{2} < c_{\SO}$ (weak side) vs.\ $\Gamma_{\Sp}(-1) = 0.997038193995\ldots < 1 < c_{\Sp}$ (strong side).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Adjoint Ceiling, $\Sp(n)$ Level Crossing, and $2\mathrm{D}$ Open-Boundary Transfer]\label{thm:crossing}
+Consider the strictly non-class adjoint observable $F_{\adj}(U) := \frac{1}{2}(U - U^\dagger) \in \g$.
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Exact negative-dimension-dual Dirichlet energy and finite-$N$ ceiling:} For every $U \in G$,
+  \begin{equation}\label{eq:E-adj-exact}
+    \sum_{\alpha=1}^{\dim G} \|L_{E_\alpha} F_{\adj}(U)\|_{\HS}^2 \;=\; \frac{N(N \mp 2) + (\RePart\Tr U)^2}{4}
+    \qquad (- \text{ for } \SO(N),\; + \text{ for } \Sp(n)),
+  \end{equation}
+  and for every $\beta > 0$, $\beta\,\mathbb{E}_{G,\beta}[\|F_{\adj}\|_{\HS}^2] = \frac{N \mp 1}{2}\mathbb{E}_{G,\beta}[\RePart\Tr U]$, yielding the exact non-asymptotic ceiling
+  \begin{equation}\label{eq:nonclass-finiteN}
+    \lambda_1^{\mathrm{non\text{-}class}}(G; \beta) \;\le\; \frac{\beta\bigl(N(N \mp 2) + \mathbb{E}_{G,\beta}[(\RePart\Tr U)^2]\bigr)}{2(N \mp 1)\,\mathbb{E}_{G,\beta}[\RePart\Tr U]}.
+  \end{equation}
+  In the planar limit $\beta = \frac{\lambda}{2} N$, this gives for all three families
+  \begin{equation}\label{eq:nonclass-ceiling}
+    \limsup_{N\to\infty}\frac{\lambda_1^{\mathrm{non\text{-}class}}(G; \frac{\lambda}{2}N)}{N}
+    \;\le\; \begin{cases}
+      \dfrac{4 + \lambda^2}{8}, & \lambda \in [0, 1], \\[6pt]
+      \dfrac{8\lambda^2 - 4\lambda + 1}{8(2\lambda - 1)}, & \lambda > 1.
+    \end{cases}
+  \end{equation}
+  \item \emph{Unconditional class-to-non-class level crossing in $\Sp(n)$:} Let $\lambda_\times^{\Sp} = 1.427429532861\ldots \in (\frac{71}{50}, \frac{143}{100})$ be the unique real root $> 1$ of $P_{\Sp}(\lambda) := 192\lambda^4 - 448\lambda^3 + 288\lambda^2 - 56\lambda - 1 = 0$. For every $\lambda > \lambda_\times^{\Sp}$,
+  \begin{equation}\label{eq:sp-crossing}
+    \limsup_{n\to\infty}\frac{\lambda_1^{\full}(\Sp(n); \lambda n)}{\lambda_1^{\class}(\Sp(n); \lambda n)}
+    \;\le\; \frac{8\lambda^2 - 4\lambda + 1}{8(2\lambda - 1)\sqrt{\lambda(\lambda - 1)}} \;<\; 1,
+  \end{equation}
+  which tends to $\frac{1}{2}$ as $\lambda \to \infty$. Thus the slowest single-plaquette Langevin mode of $\Sp(n)$ transitions from a class mode inside $(\frac{\sqrt{3}}{2}, \frac{2+\sqrt{5}}{4})$ to a strictly non-class mode for every $\lambda > \lambda_\times^{\Sp}$. By contrast, on $\SO(N)$ the ceiling~\eqref{eq:nonclass-ceiling} lies strictly above $\frac{1}{2}\sqrt{\lambda(\lambda - 1)}$ for every $\lambda > 1$.
+  \item \emph{$2\mathrm{D}$ open-boundary gauge-invariant transfer:} On every $2\mathrm{D}$ open-boundary box $\Lambda_L^2 = [0, L]^2$ ($L \ge 1$) with Wilson action $-\beta\sum_p \RePart\Tr(W_p)$, middle-row axial-gauge comparison yields $\lambda_1^{\mathrm{gauge\text{-}inv}}(\Lambda_L^2; G; \beta) \ge \frac{2}{\lceil L/2\rceil(\lceil L/2\rceil + 1)}\,\lambda_1^{\full}(G; \beta)$ for every $G \in \{\SO(2n), \SO(2n+1), \Sp(n)\}$. Hence at every fixed box size $L \ge 1$, all three families satisfy the fixed-$L$ large-$N$ lower bounds $\lambda_1^{\mathrm{gauge\text{-}inv}}(\Lambda_L^2; G; \frac{\lambda}{2}N) \ge c_L \lambda_1^{\full}(G; \frac{\lambda}{2}N) = \Omega(N/L^2)$ for every $\lambda \ne 1$ and $\Omega(N^{2/3}/L^2)$ at $\lambda = 1$ (with $c_L \sim 8/L^2$, not volume-uniform as $L \to \infty$).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Parity-Resolved \texorpdfstring{$\mathfrak{su}(2)$}{su(2)}--Jacobi Duality (Proof of Theorem~\ref{thm:duality})}
+
+\subsection{Weyl--Witten Free-Fermion Reduction Across \texorpdfstring{$D_n$, $B_n$, and $C_n$}{Dn, Bn, and Cn}}
+
+For $B_n = \SO(2n+1)$ and $C_n = \Sp(n)$, the Weyl group $W(G) = S_n \ltimes (\Z/2)^n$ includes all $2^n$ sign flips, so every $U \in G$ is conjugate in $G$ to a maximal-torus element with eigenangles $\theta = (\theta_1, \dots, \theta_n) \in [0, \pi]^n$. For $D_n = \SO(2n)$, the Weyl group $W(D_n) = S_n \ltimes (\Z/2)^{n-1}$ allows only an even number of sign flips, so $U \in \SO(2n)$ is conjugate in $\SO(2n)$ to $\theta \in [0, \pi]^{n-1} \times [-\pi, \pi]$ (and in $\mathrm{O}(2n)$ to $[0, \pi]^n$). In every case, the eigenvalues are $\{e^{\pm i\theta_a}\}_{a=1}^n$ (plus an additional eigenvalue $1$ for $B_n = \SO(2n+1)$). In every case, $\RePart\Tr(U) = c_0 + 2\sum_{a=1}^n \cos\theta_a$ ($c_0 = 0$ for $D_n, C_n$; $c_0 = 1$ for $B_n$). Under the Hilbert--Schmidt metric $\langle X, Y\rangle_{\HS} = -\Tr(XY)$, an orthonormal Cartan basis $\{H_a\}_{a=1}^n$ consists of $2\times 2$ block generators normalized by $\|H_a\|_{\HS}^2 = 1$, so $(L_{H_a} f)(\theta) = \frac{1}{\sqrt{2}}\partial_{\theta_a} f(\theta)$. By Weyl's integration formula, the Haar density on $[0, \pi]^n$ is proportional to $\Delta_G(\theta)^2$, where
+\begin{align}
+  \Delta_{D_n}(\theta) &= \prod_{1\le a < b\le n} (\cos\theta_a - \cos\theta_b), \label{eq:weyl-D}\\
+  \Delta_{B_n}(\theta) &= \prod_{a=1}^n \sin\frac{\theta_a}{2}\prod_{1\le a < b\le n} (\cos\theta_a - \cos\theta_b), \label{eq:weyl-B}\\
+  \Delta_{C_n}(\theta) &= \prod_{a=1}^n \sin\theta_a\prod_{1\le a < b\le n} (\cos\theta_a - \cos\theta_b). \label{eq:weyl-C}
+\end{align}
+Each $\Delta_G(\theta)$ is a Slater determinant of $n$ orthogonal trigonometric modes on $[0, \pi]$ (hence an eigenfunction of $-\frac{1}{2}\sum_{a=1}^n \partial_{\theta_a}^2$ with Freudenthal vacuum eigenvalue $E_{\mathrm{vac}}(D_n) = \frac{1}{2}\sum_{k=0}^{n-1} k^2 = \frac{n(n-1)(2n-1)}{12}$, $E_{\mathrm{vac}}(B_n) = \frac{1}{2}\sum_{k=0}^{n-1}(k+\frac{1}{2})^2 = \frac{n(4n^2-1)}{24}$, and $E_{\mathrm{vac}}(C_n) = \frac{1}{2}\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{12}$).
+
+For $D_n = \SO(2n)$, the outer reflection $\sigma: \theta_n \mapsto -\theta_n$ preserves the Hilbert--Schmidt metric, $\RePart\Tr U$, and $|\Delta_{D_n}(\theta)|^2$, splitting $L^2_{\class}(\SO(2n), \mu_{D_n,\beta}) = L^2_{\class,+} \oplus L^2_{\class,-}$ orthogonally into functions even in every $\theta_a$ ($L^2_{\class,+}$) and functions odd in every $\theta_a$ ($L^2_{\class,-}$, e.g.\ $\chi_{\Lambda^n_+} - \chi_{\Lambda^n_-}$ for $n \ge 2$ or $\sin\theta$ for $n = 1$). Since $\Delta_{D_n}(\theta)$ is even in every $\theta_a$, the unitary Weyl--Witten map $(\mathcal{U}_G \psi)(\theta) := c_G Z_G(\beta)^{-1/2}\Delta_G(\theta)\exp(\beta\sum_{a=1}^n \cos\theta_a)\psi(\theta)$ identifies $L^2_{\class}(G, \mu_{G,\beta})$ with $\bigwedge^n \mathcal{H}_G$ for $B_n, C_n$ and with $\bigl(\bigwedge^n L^2_{\mathrm{even},\,\mathrm{per}}(S^1)\bigr) \oplus \bigl(\bigwedge^n L^2_{\mathrm{odd},\,\mathrm{per}}(S^1)\bigr)$ for $D_n$, yielding
+\begin{equation}\label{eq:witten-general}
+  -\mathcal{U}_G \calL_{G,\beta} \mathcal{U}_G^{-1} \;=\; \frac{1}{2}\sum_{a=1}^n \left(-\partial_{\theta_a}^2 + \beta^2\sin^2\theta_a - \beta\cos\theta_a - 2\beta\sin\theta_a\,\frac{\partial_{\theta_a}\Delta_G}{\Delta_G}\right) - E_{\mathrm{vac}}(G).
+\end{equation}
+The pairwise Vandermonde interaction telescopes identically into a pure $1$-body potential:
+\begin{align*}
+  -2\beta\sum_{a=1}^n \sin\theta_a \sum_{b \ne a}\frac{-\sin\theta_a}{\cos\theta_a - \cos\theta_b}
+  &= 2\beta \sum_{1 \le a < b \le n} \frac{\sin^2\theta_a - \sin^2\theta_b}{\cos\theta_a - \cos\theta_b} \\
+  &= -2\beta \sum_{1 \le a < b \le n} (\cos\theta_a + \cos\theta_b) \;=\; -2\beta(n - 1)\sum_{a=1}^n \cos\theta_a.
+\end{align*}
+Adding the boundary factor from $\Delta_G$ for each family gives:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{$D_n = \SO(2n)$:} no boundary factor, so $-\beta\cos\theta_a - 2\beta(n-1)\cos\theta_a = -\beta(2n-1)\cos\theta_a$, yielding $M_{D_n} = 2n - 1 = N - 1$ on $\mathcal{H}_{D_n} = L^2_{\mathrm{even},\,\mathrm{per}}(S^1)$.
+  \item \emph{$C_n = \Sp(n)$:} $\prod_a \sin\theta_a$ contributes $-2\beta\sin\theta_a\frac{\cos\theta_a}{\sin\theta_a} = -2\beta\cos\theta_a$, giving $-\beta(2n+1)\cos\theta_a$, i.e.\ $M_{C_n} = 2n + 1 = N + 1$ on $\mathcal{H}_{C_n} = L^2_{\mathrm{odd},\,\mathrm{per}}(S^1)$.
+  \item \emph{$B_n = \SO(2n+1)$:} $\prod_a \sin\frac{\theta_a}{2}$ contributes $-2\beta\sin\theta_a\frac{\frac{1}{2}\cos(\theta_a/2)}{\sin(\theta_a/2)} = -2\beta\cos^2\frac{\theta_a}{2} = -\beta - \beta\cos\theta_a$, giving $-\beta(2n)\cos\theta_a$ plus the constant shift $-\beta n$ across all $n$ fermions, i.e.\ $M_{B_n} = 2n = N - 1$ on $\mathcal{H}_{B_n} = L^2_{\mathrm{odd},\,\mathrm{antiper}}(S^1)$.
+\end{itemize}
+Setting $\tilde{\beta} := 2\beta$, $-2\calL_{G,\beta}|_{L^2_{\class}}$ is unitarily equivalent to $\sum_{a=1}^n h_{2\beta, M_G}(\theta_a) - E_{\mathrm{GS}}(G, \beta)$ on $\bigwedge^n \mathcal{H}_G$ (for $B_n, C_n$) and on $\bigl(\bigwedge^n L^2_{\mathrm{even},\,\mathrm{per}}\bigr) \oplus \bigl(\bigwedge^n L^2_{\mathrm{odd},\,\mathrm{per}}\bigr)$ (for $D_n$). The ground state $\bigwedge_{j=0}^{n-1} \psi_j^G \in \bigwedge^n \mathcal{H}_G$ corresponds to $\mathbf{1}$ (eigenvalue $0$), so $E_{\mathrm{GS}}(G, \beta) = 2 E_{\mathrm{vac}}(G)$ for $D_n, C_n$ and $E_{\mathrm{GS}}(B_n, \beta) = 2 E_{\mathrm{vac}}(B_n) + \beta n$ (absorbing the $-\beta n$ boundary constant into the $1$-body sum). Because the $n$ fermions do not interact, the smallest nonzero eigenvalue in $\bigwedge^n \mathcal{H}_G$ is the single-particle-hole excitation $E_n^G - E_{n-1}^G$, proving Theorem~\ref{thm:duality}(1).
+
+\subsection{Parity Selection, Folded LMG Matrix, and Simple Jacobi Continuum}
+
+Following the quasi-exactly solvable $\su(2)$ spin--Schr\"odinger correspondence~\cite{LipkinMeshkovGlick1965,Turbiner1988,UlyanovZaslavskii1992}, direct differentiation verifies that the $M$-dimensional subspace
+\[
+  \calV_M \;:=\; \operatorname{span}\!\bigl\{\phi_k(\theta) := (-1)^k e^{\frac{\tilde{\beta}}{2}\cos\theta} e^{i(k - \frac{M-1}{2})\theta} : 0 \le k \le M - 1\bigr\} \;\subset\; L^2_{\mathrm{bc}(M)}(S^1)
+\]
+is invariant under $h_{\tilde{\beta}, M}$, and the action of $h_{\tilde{\beta}, M}$ on $\calV_M$ is similar (via the positive diagonal rescaling $d_k = \sqrt{\binom{M-1}{k}}$) to the $M \times M$ symmetric tridiagonal LMG matrix $H_{\mathrm{in}}(\tilde{\beta}, M) = J_z^2 + \tilde{\beta} J_x$. Now compute the action of the spatial reflection $(\calR \psi)(\theta) := \psi(-\theta)$ on the basis $\phi_k$:
+\begin{equation}\label{eq:parity-flip}
+  (\calR \phi_k)(\theta) \;=\; (-1)^k e^{\frac{\tilde{\beta}}{2}\cos\theta} e^{-i(k - \frac{M-1}{2})\theta}
+  \;=\; (-1)^k (-1)^{M - 1 - k} \phi_{M - 1 - k}(\theta)
+  \;=\; (-1)^{M - 1} \phi_{M - 1 - k}(\theta).
+\end{equation}
+Since $d_{M-1-k} = d_k$, the spatial reflection $\calR$ intertwines directly with $(-1)^{M-1} P$ on $H_{\mathrm{in}}(\tilde{\beta}, M)$ (checked in helper \texttt{parity\_\allowbreak involution\_\allowbreak sign\_\allowbreak flip\_\allowbreak exact}):
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item For $D_n = \SO(2n)$ ($M = 2n-1$ odd, $(-1)^{M-1} = +1$): $\calR = +1$ selects $P = +1$, giving the $n$-dimensional even eigenspace $H_{\mathrm{in}}^+(2\beta, 2n-1)$. In the orthonormal folded basis $\{\frac{e_k + e_{M-1-k}}{\sqrt{2}}\}_{k=0}^{n-2} \cup \{e_{n-1}\}$, $H_{\mathrm{in}}^+$ is an exact $n \times n$ tridiagonal matrix whose entries match the top-left $n\times n$ block of $H_{\mathrm{in}}$ except that its $(n-2, n-1)$ off-diagonal entry is multiplied by $\sqrt{2}$. Since $(H_{\mathrm{in}})_{n-1,n-1} = 0$, $\Tr(P H_{\mathrm{in}}) = 0$ and $\Tr(H_{\mathrm{in}}^+) = \frac{1}{2}\Tr(H_{\mathrm{in}}) = \frac{n(n-1)(2n-1)}{6}$ (\texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak SO\_\allowbreak even}).
+  \item For $B_n = \SO(2n+1)$ ($M = 2n$ even, $(-1)^{M-1} = -1$): $\calR = -1$ (odd $\theta$-parity) selects \textbf{$P = +1$} (even LMG parity), giving the $n$-dimensional eigenspace $H_{\mathrm{in}}^+(2\beta, 2n)$. In the folded basis $\{\frac{e_k + e_{2n-1-k}}{\sqrt{2}}\}_{k=0}^{n-1}$, $H_{\mathrm{in}}^+$ is the top-left $n\times n$ block of $H_{\mathrm{in}}$ plus the boundary coupling $+b_{n-1} = +\beta n$ on the $(n-1, n-1)$ diagonal entry. Hence $\Tr(P H_{\mathrm{in}}) = 2 b_{n-1} = 2\beta n$ and $\Tr(H_{\mathrm{in}}^+(2\beta, 2n)) = \Tr(\frac{I+P}{2}H_{\mathrm{in}}) = \frac{1}{2}\Tr(H_{\mathrm{in}}) + \frac{1}{2}(2\beta n) = \frac{n(4n^2-1)}{12} + \beta n$, canceling the $-\beta n$ shift in~\eqref{eq:witten-general} identically (\texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak SO\_\allowbreak odd}, \texttt{folded\_\allowbreak lmg\_\allowbreak boundary\_\allowbreak trace\_\allowbreak cancellation}).
+  \item For $C_n = \Sp(n)$ ($M = 2n+1$ odd, $(-1)^{M-1} = +1$): $\calR = -1$ selects \textbf{$P = -1$} (odd LMG parity), giving the $n$-dimensional eigenspace $H_{\mathrm{in}}^-(2\beta, 2n+1)$. In the folded basis $\{\frac{e_k - e_{2n-k}}{\sqrt{2}}\}_{k=0}^{n-1}$, $H_{\mathrm{in}}^-$ is literally the top-left $n\times n$ principal submatrix of $H_{\mathrm{in}}(2\beta, 2n+1)$ with trace $\frac{n(n+1)(2n+1)}{6}$ (\texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak Sp}).
+\end{itemize}
+
+For the orthogonal complement $\calV_M^\perp \subset L^2_{\mathrm{bc}(M)}(S^1)$, we establish the exact Jacobi intertwining directly.
+
+\begin{lemma}[Self-Contained Parity-Projected Integral Intertwining]\label{lem:intertwining}
+For every $M \ge 1$ and $\tilde{\beta} > 0$, define the bounded integral operator $\calT_{\tilde{\beta}, M}: L^2([0,1], x^M dx) \to L^2_{\mathrm{bc}(M)}(S^1)$ by
+\begin{equation}\label{eq:T-def}
+  (\calT_{\tilde{\beta}, M} f)(\theta) \;:=\; \int_0^1 x^M K(\theta, x)\, f(x)\,dx,
+  \qquad
+  K(\theta, x) \;:=\; e^{-\frac{\tilde{\beta}}{2}\cos\theta} e^{i\frac{M+1}{2}\theta} e^{\frac{\tilde{\beta}}{2} e^{i\theta} x}.
+\end{equation}
+Then: (a) $\calT_{\tilde{\beta}, M}$ is injective and maps into $\calV_M^\perp$; (b) $h_{\tilde{\beta}, M}(\calT_{\tilde{\beta}, M} f) = \calT_{\tilde{\beta}, M}(H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M) f)$ for every $f \in \Dom(H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M))$; and (c) on real-valued $f \in L^2([0,1], x^M dx; \R)$, the parity projections
+\[
+  \calT_{\tilde{\beta}, M}^{\mathrm{even}} f := \frac{1}{2}\bigl(\calT_{\tilde{\beta}, M} f + \calR \calT_{\tilde{\beta}, M} f\bigr) = \RePart(\calT_{\tilde{\beta}, M} f),
+  \qquad
+  \calT_{\tilde{\beta}, M}^{\mathrm{odd}} f := \frac{1}{2i}\bigl(\calT_{\tilde{\beta}, M} f - \calR \calT_{\tilde{\beta}, M} f\bigr) = \ImPart(\calT_{\tilde{\beta}, M} f)
+\]
+intertwine $H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M)$ with $h_{\tilde{\beta}, M}$ and map $L^2([0,1], x^M dx; \R)$ injectively with dense range into $\calV_M^\perp \cap L^2_{\mathrm{even}/\mathrm{odd},\,\mathrm{bc}(M)}(S^1; \R)$.
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Expanding $e^{\frac{\tilde{\beta}}{2} e^{i\theta} x} = \sum_{r=0}^\infty \frac{(\tilde{\beta}/2)^r}{r!} x^r e^{i r\theta}$ gives
+\begin{equation}\label{eq:T-fourier}
+  e^{\frac{\tilde{\beta}}{2}\cos\theta}\,(\calT_{\tilde{\beta}, M} f)(\theta)
+  \;=\; \sum_{r=0}^\infty \frac{(\tilde{\beta}/2)^r}{r!}\!\left(\int_0^1 x^{M+r} f(x)\,dx\right) e^{i(\frac{M+1}{2} + r)\theta}.
+\end{equation}
+For every basis vector $\phi_k(\theta) = (-1)^k e^{\frac{\tilde{\beta}}{2}\cos\theta} e^{i(k - \frac{M-1}{2})\theta}$ of $\calV_M$ ($0 \le k \le M - 1$), every exponent in~\eqref{eq:T-fourier} satisfies $(\frac{M+1}{2} + r) - (k - \frac{M-1}{2}) = M - k + r \ge 1$, so $\langle \phi_k, \calT_{\tilde{\beta}, M} f\rangle = 0$ identically; hence $\ran(\calT_{\tilde{\beta}, M}) \subset \calV_M^\perp$. If $\calT_{\tilde{\beta}, M} f = 0$, then since $\tilde{\beta} > 0$,~\eqref{eq:T-fourier} forces $\int_0^1 x^{M+r} f(x)\,dx = 0$ for all $r \ge 0$, whence $f = 0$ in $L^2([0,1], x^M dx)$ by Weierstrass completeness of polynomials on $[0,1]$.
+
+\emph{(b)} Direct differentiation of $K(\theta, x)$ in $\theta$ and $x$ gives the exact kernel identity
+\begin{align*}
+  \frac{(h_{\tilde{\beta}, M})_\theta K}{K}
+  &= \frac{\tilde{\beta}^2}{4}\sin^2\theta - \frac{\tilde{\beta} M}{2}\cos\theta
+   - \left(\frac{\tilde{\beta}}{2}\sin\theta + i\frac{M+1}{2} + \frac{i\tilde{\beta}}{2} x e^{i\theta}\right)^2
+   - \left(\frac{\tilde{\beta}}{2}\cos\theta - \frac{\tilde{\beta}}{2} x e^{i\theta}\right) \\
+  &= \frac{(M+1)^2}{4} + \frac{\tilde{\beta}^2}{4} x
+   + \frac{\tilde{\beta}}{2} e^{i\theta}\bigl((M+2)x - (M+1)\bigr)
+   - \frac{\tilde{\beta}^2}{4} e^{2i\theta} x(1-x)
+  \;=\; \frac{(H_{\mathrm{out}}^{\Jac})_x K}{K},
+\end{align*}
+where every $e^{\pm i\theta}$ cross-term cancels identically. For any polynomial $f \in \C[x]$, differentiating under the integral sign and integrating twice by parts on $[0,1]$---with vanishing boundary terms since $x^{M+1}(1-x) = 0$ at $x = 0, 1$---gives $h_{\tilde{\beta}, M}(\calT_{\tilde{\beta}, M} f) = \calT_{\tilde{\beta}, M}(H_{\mathrm{out}}^{\Jac} f)$. Since $\C[x]$ is a core for the Friedrichs extension $H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M)$ (limit-point at $x = 0$ for $M \ge 1$; boundedness at the limit-circle endpoint $x = 1$) and $h_{\tilde{\beta}, M}$ is closed, the intertwining identity extends to all $f \in \Dom(H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M))$.
+
+\emph{(c)} Since $h_{\tilde{\beta}, M}$ is real and commutes with $\calR$, both $\calT_{\tilde{\beta}, M}^{\mathrm{even}}$ and $\calT_{\tilde{\beta}, M}^{\mathrm{odd}}$ satisfy the same intertwining identity. For real $f$,~\eqref{eq:T-fourier} puts $e^{\frac{\tilde{\beta}}{2}\cos\theta}\calT_{\tilde{\beta}, M} f$ strictly in positive Fourier modes $\ge \frac{M+1}{2}$ and $e^{\frac{\tilde{\beta}}{2}\cos\theta}\calR\calT_{\tilde{\beta}, M} f$ strictly in negative modes $\le -\frac{M+1}{2}$, so $\calT_{\tilde{\beta}, M}^{\mathrm{even}} f = 0$ or $\calT_{\tilde{\beta}, M}^{\mathrm{odd}} f = 0$ implies $\calT_{\tilde{\beta}, M} f = 0$, hence $f = 0$ by~(a). Finally, if a real $g \in \calV_M^\perp \cap L^2_{\mathrm{even}/\mathrm{odd}}$ is orthogonal to $\ran(\calT_{\tilde{\beta}, M}^{\mathrm{even}/\mathrm{odd}})$, setting $G(\theta) := e^{-\frac{\tilde{\beta}}{2}\cos\theta} g(\theta)$ (whose Fourier coefficients satisfy $\widehat{G}(-m) = \pm\widehat{G}(m)$ and are purely real for even $G$ or purely imaginary for odd $G$), we have $0 = \langle g, \calT_{\tilde{\beta}, M}^{\mathrm{even}/\mathrm{odd}} f\rangle = \sum_{r=0}^\infty \frac{(\tilde{\beta}/2)^r}{r!}(\int_0^1 x^{M+r} f\,dx)\,\overline{2\pi\widehat{G}(\frac{M+1}{2} + r)}$ for all real $f$, forcing $\widehat{G}(\pm(\frac{M+1}{2} + r)) = 0$ for all $r \ge 0$; together with $g \perp \calV_M$ ($\widehat{G}(k - \frac{M-1}{2}) = 0$), $G \equiv 0$, proving density.
+\end{proof}
+
+At $\beta = 0$, both $h_{0, M}|_{\calV_M^\perp \cap L^2_{\mathrm{even}/\mathrm{odd}}}$ and $H_{\mathrm{out}}^{\Jac}(0, M)$ are diagonal with simple eigenvalues $(r + \frac{M+1}{2})^2$ ($r \ge 0$). For every $\beta > 0$, in the orthonormal Jacobi polynomial basis $p_r^{(0, M)}(2x - 1)$ of $L^2([0,1], x^M dx)$, $H_{\mathrm{out}}^{\Jac}(\tilde{\beta}, M)$ is an irreducible symmetric tridiagonal matrix with strictly positive off-diagonal entries, so its discrete spectrum $\{\mu_r(\tilde{\beta}, M)\}_{r \ge 0}$ is simple, and by Lemma~\ref{lem:intertwining}(c) coincides with $\Spec(h_{2\beta, M_G}|_{\calV_{M_G}^\perp \cap \mathcal{H}_G})$.
+
+To verify the strict spectral ordering $\mu_0(2\beta, M_G) > \lambda_{\max}(H_{\mathrm{in}}^{\varepsilon_G}(2\beta, M_G))$ for every $\beta \ge 0$: on the compact connected Lie group $G$, the reversible generator $-\calL_{G,\beta} \ge 0$ is ergodic with simple ground state $\mathbf{1}$ at eigenvalue $0$ (by Perron--Frobenius / positivity of the heat kernel). Under $\mathcal{U}_G$, the constant function $\mathbf{1}$ maps to the unique normalized Slater determinant spanning $\bigwedge^n (\calV_{M_G} \cap \mathcal{H}_G)$ (whose total $1$-body energy is $\Tr(H_{\mathrm{in}}^{\varepsilon_G}) = E_{\mathrm{GS}}(G, \beta)$). If there existed an exterior eigenvalue $\mu \in \Spec(H_{\mathrm{out}}^{\Jac}(2\beta, M_G))$ satisfying $\mu \le \lambda_{\max}(H_{\mathrm{in}}^{\varepsilon_G}(2\beta, M_G))$, replacing the top eigenvector of $H_{\mathrm{in}}^{\varepsilon_G}$ inside the $n$-fermion Slater determinant by the corresponding eigenfunction in $\calV_{M_G}^\perp \cap \mathcal{H}_G$ would produce a nonzero state in $\bigwedge^n \mathcal{H}_G$ orthogonal to $\mathcal{U}_G(\mathbf{1})$ with eigenvalue $\frac{1}{2}(\mu - \lambda_{\max}(H_{\mathrm{in}}^{\varepsilon_G})) \le 0$, contradicting positivity and simplicity of the ground state $\mathbf{1}$. Hence $\Spec(h_{2\beta, M_G}|_{\mathcal{H}_G})$ splits strictly into the $n$-level Fermi sea $\Spec(H_{\mathrm{in}}^{\varepsilon_G}(2\beta, M_G))$ below the simple continuum $\Spec(H_{\mathrm{out}}^{\Jac}(2\beta, M_G))$.
+
+Finally, for the $\mathrm{O}(2n)$-odd sector $L^2_{\class,-}(\SO(2n)) \cong \bigwedge^n L^2_{\mathrm{odd},\,\mathrm{per}}(S^1)$, the $n$ lowest eigenvalues of $h_{2\beta, 2n-1}|_{L^2_{\mathrm{odd},\,\mathrm{per}}}$ consist of the $n - 1$ eigenvalues of $H_{\mathrm{in}}^-(2\beta, 2n-1)$ together with $\mu_0(2\beta, 2n-1)$ (via $\calT_{2\beta, 2n-1}^{\mathrm{odd}}$; the same positivity argument ensures $\mu_0 > \lambda_{\max}(H_{\mathrm{in}}^-)$). Because $\Tr(P H_{\mathrm{in}}(2\beta, 2n-1)) = 0$, we have $\Tr(H_{\mathrm{in}}^-) = \Tr(H_{\mathrm{in}}^+) = \frac{n(n-1)(2n-1)}{6}$ identically, so the lowest eigenvalue of $-\calL_{\SO(2n),\beta}$ on $L^2_{\class,-}$ equals $\frac{1}{2}\mu_0(2\beta, 2n-1) \ge \frac{1}{2}(\mu_0 - \lambda_{\max}(H_{\mathrm{in}}^+)) = \lambda_1(-\calL_{\SO(2n),\beta}|_{L^2_{\class,+}})$, with strict inequality for every $n \ge 2$ since $\lambda_{\max}(H_{\mathrm{in}}^+) \ge \frac{1}{n}\Tr(H_{\mathrm{in}}^+) = \frac{(n-1)(2n-1)}{6} > 0$ (helper \texttt{so\_\allowbreak even\_\allowbreak odd\_\allowbreak class\_\allowbreak sector\_\allowbreak strict\_\allowbreak dominance}), and exact equality ($2$-fold degeneracy of every excited class eigenvalue) for $n = 1$ ($\SO(2)$) where $H_{\mathrm{in}}^+(2\beta, 1) = (0)$. Dividing by $2$ yields~\eqref{eq:exact-gap-BCD}, completing the proof of Theorem~\ref{thm:duality}.
+
+\section{Universal Non-Class Angular Casimir Floor Trichotomy (Proof of Theorem~\ref{thm:casimir})}
+
+Let $\mu$ be any adjoint-invariant probability measure on $G \in \{\SO(2n), \SO(2n+1), \Sp(n)\}$ for which $\calE_\mu$ is defined on $C^\infty(G)$, and let $f \in C^\infty(G)$ satisfy $f \perp L^2_{\class}(G, \mu)$. Under Weyl polar factorization $\pi: (G/T) \times T_{\mathrm{reg}} \to G_{\mathrm{reg}}$, $\pi(V T, D) = V D V^{-1}$, the Hilbert--Schmidt metric splits orthogonally between the Cartan tangent space $\mathfrak{t}$ and its complement $\mathfrak{m} = \mathfrak{t}^\perp$: for $E \in \mathfrak{m}$, the angular pushforward has left-trivialized tangent vector $\pi_* (L_E) = \Ad(D^{-1}) E - E$. Decomposing $\mathfrak{m}$ into root $2$-planes $\mathfrak{m}_\alpha$ ($\alpha \in \Phi^+$), every root vector $E_\alpha \in \mathfrak{m}_\alpha$ satisfies
+\[
+  \|\Ad(D^{-1}) E_\alpha - E_\alpha\|_{\HS}^2 \;=\; 4\sin^2\!\left(\frac{\alpha(\Theta)}{2}\right) \;\le\; 4,
+\]
+where the root values $\alpha(\Theta)$ are explicitly:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item $D_n = \SO(2n)$: $\theta_a \pm \theta_b$ ($1 \le a < b \le n$), so $4\sin^2\frac{\theta_a \pm \theta_b}{2} \le 4$;
+  \item $C_n = \Sp(n)$: short roots $\theta_a \pm \theta_b$ ($4\sin^2\frac{\theta_a \pm \theta_b}{2} \le 4$) and long roots $2\theta_a$ ($4\sin^2\theta_a \le 4$);
+  \item $B_n = \SO(2n+1)$: long roots $\theta_a \pm \theta_b$ ($4\sin^2\frac{\theta_a \pm \theta_b}{2} \le 4$) and short roots $\theta_a$ ($4\sin^2\frac{\theta_a}{2} \le 4$).
+\end{itemize}
+Dropping the nonnegative radial gradient and bounding every denominator $4\sin^2(\alpha(\Theta)/2) \le 4$ on each conjugacy orbit $V \mapsto f_\Theta(V) := f(V e^\Theta V^{-1})$ yields
+\begin{equation}\label{eq:angular-lower}
+  \|\nabla_G f(V e^\Theta V^{-1})\|_{\HS}^2
+  \;\ge\; \sum_{\alpha \in \Phi^+} \frac{|L_{E_\alpha^{(1)}} f_\Theta(V)|^2 + |L_{E_\alpha^{(2)}} f_\Theta(V)|^2}{4\sin^2(\alpha(\Theta)/2)}
+  \;\ge\; \frac{1}{4}\|\nabla_{G/T} f_\Theta(V)\|_{\HS}^2.
+\end{equation}
+Because $f \perp L^2_{\class}(G, \mu)$ and $\mu$ disintegrates into Haar measure on $G/T$ along every conjugacy orbit, the orbit average $\int_{G/T} f_\Theta(V)\,dV$ vanishes for $\mu$-a.e.\ $\Theta$. By the Peter--Weyl theorem and Frobenius reciprocity, a nontrivial irreducible representation $V_\Lambda$ of $G$ contributes to $L^2(G/T)$ if and only if $V_\Lambda^T \ne \{0\}$, which holds if and only if its highest weight $\Lambda$ lies in the root lattice $Q(\Phi)$ (equivalently, $V_\Lambda$ is trivial on the center $Z(G)$). On $V_\Lambda$, $-\Delta_{G/T}$ acts by the Casimir eigenvalue $C_2(\Lambda) = \frac{1}{2}\langle \Lambda, \Lambda + 2\rho_G\rangle_{\mathrm{std}}$ (in standard orthonormal coordinates on $\R^n$, matching $L_{H_a} = \frac{1}{\sqrt{2}}\partial_{\theta_a}$):
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{$D_n = \SO(2n)$ ($n \ge 2$):} Dominant weights satisfy $\lambda_1 \ge \dots \ge \lambda_{n-1} \ge |\lambda_n|$ in $\Z^n$, $2\rho_{D_n} = (2n-2, 2n-4, \dots, 2, 0)$, and the root lattice requires $\sum_{i=1}^n \lambda_i \in 2\Z$. Any nonzero dominant $\Lambda \in Q(D_n)$ satisfies either $\lambda_1 \ge 2$ (giving $C_2(\Lambda) \ge \frac{1}{2}\cdot 2(2 + 2n - 2) = 2n$) or $\lambda_1 = 1, |\lambda_2| = 1$ (giving $C_2(\Lambda) \ge \frac{1}{2}[1(1+2n-2) + 1(1+2n-4)] = 2n - 2 = C_2(\adj)$). Hence $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n); \mu) \ge \frac{2n-2}{4} = \frac{N-2}{4}$.
+  \item \emph{$C_n = \Sp(n)$:} Dominant weights satisfy $\lambda_1 \ge \dots \ge \lambda_n \ge 0$ in $\Z^n$, $2\rho_{C_n} = (2n, 2n-2, \dots, 2)$, and the root lattice requires $\sum_{i=1}^n \lambda_i \in 2\Z$. For $n \ge 2$, a nonzero dominant $\Lambda \in Q(C_n)$ has either $\lambda_1 \ge 2$ (giving $C_2(\Lambda) \ge \frac{1}{2}\cdot 2(2 + 2n) = 2n + 2 = C_2(\adj)$) or $\lambda_1 = \lambda_2 = 1$ (the traceless antisymmetric representation $\Lambda^2_0(\C^{2n})$, giving $C_2(\Lambda^2_0) = \frac{1}{2}[1(1+2n) + 1(1+2n-2)] = 2n < 2n+2$). Hence $\lambda_1^{\mathrm{non\text{-}class}}(\Sp(n); \mu) \ge \frac{2n}{4} = \frac{n}{2} = \frac{N}{4}$. For $n = 1$ ($\Sp(1) \cong \SU(2)$), $\lambda_1 \ge 2$ gives $C_2(\adj) = 4$ and floor $1$.
+  \item \emph{$B_n = \SO(2n+1)$ ($n \ge 1$):} Dominant weights satisfy $\lambda_1 \ge \dots \ge \lambda_n \ge 0$ in $\Z^n$, $2\rho_{B_n} = (2n-1, 2n-3, \dots, 1)$, and because $Z(\SO(2n+1)) = \{I\}$ is trivial, the root lattice is all of $\Z^n$. Thus the minimal nonzero dominant weight in $Q(B_n)$ is the fundamental vector irrep $\std = (1, 0, \dots, 0)$, with $C_2(\std) = \frac{1}{2}\cdot 1(1 + 2n - 1) = n = \frac{N-1}{2}$ (strictly half of $C_2(\adj) + 1 = 2n$; helper \texttt{root\_\allowbreak lattice\_\allowbreak casimir\_\allowbreak trichotomy}). Hence $\lambda_1^{\mathrm{non\text{-}class}}(\SO(2n+1); \mu) \ge \frac{n}{4} = \frac{N-1}{8}$. On $\SO(3)$ ($n = 1$), the antipodal conjugacy class $\theta = \pi$ is $\mathbb{RP}^2$ (supporting no $j = 1$ spherical harmonics), whereas every regular conjugacy class $0 < \theta < \pi$ is $S^2 \cong \SO(3)/\SO(2)$. Taking smooth adjoint-invariant probability measures $\mu_{\varepsilon,\delta}$ supported on thin radial shells $|\theta - (\pi - \varepsilon)| < \delta$ ($0 < \delta < \varepsilon/2 \to 0^+$) and the globally smooth cutoff $j = 1$ spherical harmonic $f(V e^{\theta H_1} V^{-1}) := \eta(\theta)\hat{u}_3$ (with $\eta \in C_c^\infty((0,\pi))$ identically $1$ on $\operatorname{supp}(\mu_{\varepsilon,\delta})$) gives $f \perp L^2_{\class}(\SO(3), \mu_{\varepsilon,\delta})$, $\partial_\theta f = 0$ on $\operatorname{supp}(\mu_{\varepsilon,\delta})$, and Rayleigh quotient $\le \frac{C_2(\std)}{4\sin^2((\pi - \varepsilon - \delta)/2)} = \frac{1}{4\cos^2((\varepsilon+\delta)/2)} \to \frac{1}{4}$, proving sharpness.
+\end{enumerate}
+Integrating~\eqref{eq:angular-lower} over $\mu$ completes the proof of Theorem~\ref{thm:casimir}.
+
+\section{Langevin Spectral-Gap Splitting Across \texorpdfstring{$\lambda_{\mathrm{GWW}} = 1$}{lambda\_GWW = 1} (Proof of Theorem~\ref{thm:orientifold})}
+
+Set $M := M_G$ ($M = 2n-1, 2n, 2n+1$) and write $\tilde{\beta} = 2\beta = \lambda N = \tilde{\lambda} M$, where $\tilde{\lambda} = \lambda N/M = \lambda(1 + O(M^{-1}))$. In the critical window $\lambda = 1 + s N^{-2/3}$, note that $\tilde{\lambda} = 1 + s M^{-2/3} + O(M^{-1})$, whose $O(M^{-1})$ shift changes $s$ by $O(M^{-1/3}) \to 0$ and leaves the $M^{2/3}$ scaling limit untouched. All proofs below are self-contained.
+
+\subsection{Asymptotics of the Excited Bottom \texorpdfstring{$\lambda_{\min}(H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M))$}{lambda\_min(H\_out)}}
+
+Setting $u = 1 - x$ and conjugating $H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M)$ by the unitary isometry $(W\psi)(u) := (1-u)^{-M/2}\psi(u)$ from $L^2([0,1], du)$ to $L^2([0,1], (1-u)^M du)$ cancels every $O(M)$ linear drift identically (helper \texttt{unitary\_\allowbreak jacobi\_\allowbreak zero\_\allowbreak linear\_\allowbreak N\_\allowbreak cancellation}):
+\begin{equation}\label{eq:H-out-unit}
+  H_{\mathrm{out}}^{\mathrm{unit}}(\tilde{\lambda} M, M) - \frac{\tilde{\lambda}}{2} M^2
+  \;=\; -\frac{d}{du}\!\left(u(1-u)\frac{d}{du}\right) + \frac{M^2}{4(1-u)}\bigl(\tilde{\lambda} u - (\tilde{\lambda} - 1)\bigr)^2 + \frac{1}{4}.
+\end{equation}
+For $\psi \in (1-u)^{M/2}\C[u]$ with $\|\psi\|_{L^2([0,1])} = 1$, set $\calQ_{\mathrm{out}}(\psi) := \langle \psi, (H_{\mathrm{out}}^{\mathrm{unit}}(\tilde{\lambda} M, M) - \frac{\tilde{\lambda}}{2} M^2)\psi\rangle$. For any smooth partition $\chi_1^2 + \chi_2^2 = 1$ on $[0,1]$, the IMS localization identity reads
+\begin{equation}\label{eq:ims-out}
+  \int_0^1 u(1-u)|\psi'|^2\,du
+  \;=\; \sum_{j=1}^2 \int_0^1 u(1-u)|(\chi_j\psi)'|^2\,du
+  \;-\; \int_0^1 u(1-u)\bigl((\chi_1')^2 + (\chi_2')^2\bigr)|\psi|^2\,du.
+\end{equation}
+We establish matching lower and upper bounds in all three coupling regimes:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Strong coupling ($\lambda \in [0, 1)$):} Subtracting $\frac{(1-\tilde{\lambda})^2}{4} M^2 = \frac{1+\tilde{\lambda}^2}{4}M^2 - \frac{\tilde{\lambda}}{2}M^2$ from the potential in~\eqref{eq:H-out-unit} yields the exact factorization
+  \[
+    \frac{M^2}{4(1-u)}\bigl(\tilde{\lambda} u + (1 - \tilde{\lambda})\bigr)^2 - \frac{(1-\tilde{\lambda})^2}{4} M^2
+    \;=\; \frac{1 - \tilde{\lambda}^2}{4} M^2 u + \frac{M^2 u^2}{4(1-u)}
+    \;\ge\; \frac{1 - \tilde{\lambda}^2}{4} M^2 u.
+  \]
+  With $\delta := M^{-2/3}$ and an IMS partition supported on $[0, 2\delta]$ and $[\delta, 1]$ ($(\chi_1')^2 + (\chi_2')^2 \le C_0 \delta^{-2}$), the IMS error in~\eqref{eq:ims-out} is bounded by $2\delta \cdot C_0 \delta^{-2} = 2 C_0 M^{2/3}$. On $[0, 2\delta]$, $u(1-u) \ge (1 - 2\delta) u$; since the Laguerre operator $-\partial_u(u\partial_u) + a u$ on $L^2([0,\infty), du)$ has exact ground-state energy $\sqrt{a}$ (attained by $e^{-\sqrt{a}\,u}$), setting $a = \frac{1-\tilde{\lambda}^2}{4(1-2\delta)} M^2$ gives the inner lower bound $\frac{1}{2}\sqrt{(1-2\delta)(1-\tilde{\lambda}^2)}\,M\|\chi_1\psi\|^2$. On $[\delta, 1]$, the potential is $\ge \frac{1-\tilde{\lambda}^2}{4} M^{4/3} \gg M$. The matching upper bound follows from $\psi_{\mathrm{tr}}(u) := c_M \eta(u) e^{-\gamma u}$ ($\gamma = \frac{1}{2}\sqrt{1-\tilde{\lambda}^2}\,M$, $\eta \equiv 1$ on $[0, 1/4]$, $\eta \equiv 0$ on $[1/2, 1]$), yielding
+  \[
+    \lambda_{\min}\bigl(H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M)\bigr)
+    \;=\; \frac{1 + \tilde{\lambda}^2}{4} M^2 + \frac{1}{2}\sqrt{1 - \tilde{\lambda}^2}\,M + O(M^{2/3}).
+  \]
+
+  \item \emph{Weak coupling ($\lambda > 1$):} The potential in~\eqref{eq:H-out-unit} vanishes uniquely at $u_* := 1 - \tilde{\lambda}^{-1} \in (0, 1)$, where $1 - u_* = \tilde{\lambda}^{-1}$ and $u_*(1-u_*) = (\tilde{\lambda}-1)/\tilde{\lambda}^2 > 0$. Taking $\delta := M^{-1/3}$ and an IMS partition supported on $[u_* - 2\delta, u_* + 2\delta]$ and its complement $[0,1] \setminus (u_* - \delta, u_* + \delta)$, we have $u(1-u) \ge \frac{\tilde{\lambda}-1}{\tilde{\lambda}^2}(1 - C_\lambda\delta)$ and $\frac{1}{1-u} \ge \tilde{\lambda}(1 - C_\lambda\delta)$ on the inner interval, bounding the quadratic form below by the harmonic oscillator $-\frac{\tilde{\lambda}-1}{\tilde{\lambda}^2}(1 - C_\lambda\delta)\partial_u^2 + \frac{\tilde{\lambda}^3 M^2}{4}(1 - C_\lambda\delta)(u - u_*)^2$, whose ground-state energy is $\frac{1}{2}\sqrt{\tilde{\lambda}(\tilde{\lambda}-1)}\,M - O(M^{2/3})$. Outside $(u_* - \delta, u_* + \delta)$, the potential is $\ge \frac{1}{4}\tilde{\lambda}^2 M^{4/3} \gg M$ while the IMS error is $O(M^{2/3})$. Testing $\calQ_{\mathrm{out}}$ on the normalized Gaussian $\psi_{\mathrm{tr}}(u) = c_M \eta(u)\exp(-\frac{\tilde{\lambda}^{5/2} M}{4\sqrt{\tilde{\lambda}-1}}(u - u_*)^2)$ yields
+  \[
+    \lambda_{\min}\bigl(H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M)\bigr)
+    \;=\; \frac{\tilde{\lambda}}{2} M^2 + \frac{1}{2}\sqrt{\tilde{\lambda}(\tilde{\lambda}-1)}\,M + O(M^{2/3}).
+  \]
+
+  \item \emph{Double-scaling critical window ($\lambda = 1 + s N^{-2/3}$, $s \in \R$):} Writing $\tilde{\lambda} = 1 + s_M M^{-2/3}$ with $s_M = s + O(M^{-1/3})$ and rescaling $u = M^{-2/3} w$ ($w \in [0, M^{2/3}]$), $\tilde{\psi}(w) := M^{-1/3}\psi(M^{-2/3} w)$,~\eqref{eq:H-out-unit} becomes
+  \begin{equation}\label{eq:Q-out-ds}
+  \begin{aligned}
+    M^{-2/3}\calQ_{\mathrm{out}}(\psi)
+    \;=\; &\int_0^{M^{2/3}}\!\left[w(1 - M^{-2/3} w)|\tilde{\psi}'(w)|^2 + \frac{\bigl((w - s_M) + s_M M^{-2/3} w\bigr)^2}{4(1 - M^{-2/3} w)}|\tilde{\psi}(w)|^2\right] dw \\
+    &+ \frac{1}{4}M^{-2/3}.
+  \end{aligned}
+  \end{equation}
+  Take cutoff $R_M := M^{1/6}$ (so $M^{-2/3} R_M = M^{-1/2}$) and an IMS partition $\chi_1^2 + \chi_2^2 = 1$ supported on $[0, 2 R_M]$ and $[R_M, M^{2/3}]$ with $(\chi_1')^2 + (\chi_2')^2 \le C_0 R_M^{-2}$. On $[0, 2 R_M]$, $1 - M^{-2/3} w \ge 1 - 2 M^{-1/2}$, $(1 - M^{-2/3} w)^{-1} \ge 1$, $((w - s_M) + s_M M^{-2/3} w)^2 \ge (1 - C_s M^{-1/2})(w - s_M)^2 - C_s M^{-1/2}$, and the IMS error is $\le 2 R_M \cdot C_0 R_M^{-2} = 2 C_0 M^{-1/6}$. On $[R_M, M^{2/3}]$, for $R_M > 2|s_M|$ the potential is $\ge \frac{1}{16} R_M^2 = \frac{1}{16} M^{1/3} \to \infty$. Since $|s_M - s| = O(M^{-1/3})$ perturbs $E_0(H_{2\mathrm{D}}^{\rad}(s))$ by $O(M^{-1/3})$, this yields the lower bound $M^{-2/3}\calQ_{\mathrm{out}}(\psi) \ge E_0(H_{2\mathrm{D}}^{\rad}(s)) - O(M^{-1/6})$. For the matching upper bound, let $\phi_0^{(s)}$ be the normalized Friedrichs ground state of $H_{2\mathrm{D}}^{\rad}(s)$ (which decays super-exponentially as $w \to \infty$ by standard Agmon estimates for $(w-s)^2/4$); testing~\eqref{eq:Q-out-ds} on $c_M \chi_1(w)\phi_0^{(s)}(w)$ gives $E_0(H_{2\mathrm{D}}^{\rad}(s)) + O(M^{-1/3})$, proving
+  \begin{equation}\label{eq:out-ds}
+    \lambda_{\min}\bigl(H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M)\bigr)
+    \;=\; \frac{\tilde{\lambda}}{2} M^2 + E_0\bigl(H_{2\mathrm{D}}^{\rad}(s)\bigr)\,M^{2/3} + O(M^{1/2}).
+  \end{equation}
+\end{enumerate}
+
+\subsection{Parity-Resolved Fermi-Sea Top \texorpdfstring{$\lambda_{\max}(H_{\mathrm{in}}^{\varepsilon_G}(\tilde{\lambda} M, M))$}{lambda\_max(H\_in)}}
+
+For any vector $c \in \R^M$ in the $\varepsilon_G$-eigenspace of $P$ ($Pc = \varepsilon_G c$), applying $2 c_k c_{k+1} = c_k^2 + c_{k+1}^2 - (c_{k+1} - c_k)^2$ (\texttt{discrete\_\allowbreak ibp\_\allowbreak and\_\allowbreak simpson\_\allowbreak L2}) to the shifted quadratic form $Q_{\mathrm{in}}(c) := \langle c, (\frac{\tilde{\lambda}}{2} M^2 I - H_{\mathrm{in}}(\tilde{\lambda} M, M)) c\rangle$ yields
+\begin{equation}\label{eq:Q-in}
+  Q_{\mathrm{in}}(c) \;=\; \sum_{k=0}^{M-2} b_k (c_{k+1} - c_k)^2 + \sum_{k=0}^{M-1} W_{\tilde{\lambda}, M}^{\mathrm{in}}(k)\, c_k^2,
+\end{equation}
+where $b_k := \frac{\tilde{\lambda} M}{2}\sqrt{(k+1)(M-1-k)}$ ($b_{-1} = b_{M-1} = 0$) and $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) := \frac{\tilde{\lambda}}{2} M^2 - (k - \frac{M-1}{2})^2 - b_k - b_{k-1}$. Writing grid coordinates $x_k := \frac{2k - (M-1)}{M} \in (-1, 1)$ (mesh $h := 2/M$), $A_k := (k+1)(M-1-k)$, and $B_k := k(M-k)$, the exact identity $2(A_k + B_k) + 1 = M^2(1 - x_k^2)$ (\texttt{lmg\_\allowbreak global\_\allowbreak concavity\_\allowbreak sum\_\allowbreak identity}) and concavity $(\sqrt{A_k} + \sqrt{B_k})^2 \le 2(A_k + B_k) < M^2(1 - x_k^2)$ yield the global endpoint-to-endpoint lower bound
+\begin{equation}\label{eq:W-in-global}
+  W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) \;>\; M^2 U_{\tilde{\lambda}}(x_k) \;:=\; \frac{M^2}{4}\Bigl(2\tilde{\lambda}\bigl(1 - \sqrt{1 - x_k^2}\bigr) - x_k^2\Bigr)
+  \qquad (\forall\, 0 \le k \le M - 1).
+\end{equation}
+On any interior region $|x_k| \le \frac{1}{2}$, the linear $\pm \frac{M}{2} x_k$ terms cancel in $\sqrt{A_k} + \sqrt{B_k}$, giving $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) = M^2 U_{\tilde{\lambda}}(x_k) + O(\tilde{\lambda})$ and $b_k = \frac{\tilde{\lambda}}{h^2}\sqrt{1 - x_k^2}(1 + O(h))$.
+
+\begin{lemma}[Parity-Preserving Piecewise-Linear Comparison]\label{lem:pwl}
+Let $c \in \R^M$ satisfy $c_k = 0$ outside $\{k_1 + 1, \dots, k_2 - 1\}$, and let $\tilde{c}: [x_{k_1}, x_{k_2}] \to \R$ be the piecewise-linear interpolant with $\tilde{c}(x_k) = h^{-1/2} c_k$ ($h = 2/M$). Then:
+\begin{equation}\label{eq:pwl-exact}
+  \int_{x_{k_1}}^{x_{k_2}} |\tilde{c}'(x)|^2\,dx \;=\; \frac{1}{h^2}\sum_{k=k_1}^{k_2-1} (c_{k+1} - c_k)^2,
+  \qquad
+  \int_{x_{k_1}}^{x_{k_2}} \tilde{c}(x)^2\,dx \;=\; \sum_{k=k_1}^{k_2} c_k^2 - \frac{1}{6}\sum_{k=k_1}^{k_2-1} (c_{k+1} - c_k)^2.
+\end{equation}
+Moreover, for every nonnegative $L_V$-Lipschitz potential $V: [x_{k_1}, x_{k_2}] \to [0, \infty)$,
+\begin{equation}\label{eq:pwl-pot}
+  \sum_{k=k_1}^{k_2} V(x_k)\, c_k^2 \;\ge\; \int_{x_{k_1}}^{x_{k_2}} V(x)\,\tilde{c}(x)^2\,dx \;-\; L_V h \sum_{k=k_1}^{k_2} c_k^2.
+\end{equation}
+Finally, if $\{k_1, \dots, k_2\}$ is symmetric under $k \mapsto M - 1 - k$ and $Pc = \varepsilon_G c$ ($c_{M-1-k} = \varepsilon_G c_k$), then $\tilde{c}(-x) = \varepsilon_G \tilde{c}(x)$ for every $x \in [x_{k_1}, x_{k_2}]$; in particular, $\tilde{c}(0) = 0$ whenever $\varepsilon_G = -1$.
+\end{lemma}
+
+\begin{proof}
+On $[x_k, x_{k+1}]$, $\tilde{c}' = h^{-3/2}(c_{k+1} - c_k)$ is constant, giving the first identity in~\eqref{eq:pwl-exact}. Simpson's rule and $2(a^2 + ab + b^2) = 3(a^2 + b^2) - (b - a)^2$ (\texttt{discrete\_\allowbreak ibp\_\allowbreak and\_\allowbreak simpson\_\allowbreak L2}) give $\int_{x_k}^{x_{k+1}} \tilde{c}^2 = \frac{1}{3}(c_k^2 + c_k c_{k+1} + c_{k+1}^2) = \frac{c_k^2 + c_{k+1}^2}{2} - \frac{(c_{k+1} - c_k)^2}{6}$; summing over $k$ with $c_{k_1} = c_{k_2} = 0$ yields the second identity in~\eqref{eq:pwl-exact}. For~\eqref{eq:pwl-pot}, $V(x) \le \min(V(x_k), V(x_{k+1})) + L_V h$ on $[x_k, x_{k+1}]$ and $\int_{x_k}^{x_{k+1}} \tilde{c}^2 \le \frac{c_k^2 + c_{k+1}^2}{2}$ give $\int_{x_k}^{x_{k+1}} V\tilde{c}^2 \le \frac{V(x_k) c_k^2 + V(x_{k+1}) c_{k+1}^2}{2} + L_V h \frac{c_k^2 + c_{k+1}^2}{2}$; summing over $k$ proves~\eqref{eq:pwl-pot}. Parity preservation is immediate from $x_{M-1-k} = -x_k$.
+\end{proof}
+
+We also use the exact discrete IMS identity: for any symmetric partition $\chi_1(x_k)^2 + \chi_2(x_k)^2 = 1$ (preserving $P(\chi_j c) = \varepsilon_G (\chi_j c)$),
+\begin{equation}\label{eq:discrete-ims}
+  \sum_{k=0}^{M-2} b_k (c_{k+1} - c_k)^2
+  \;\ge\; \sum_{j=1}^2 \sum_{k=0}^{M-2} b_k\bigl((\chi_j c)_{k+1} - (\chi_j c)_k\bigr)^2
+  \;-\; \sum_{k=0}^{M-2} b_k \sum_{j=1}^2 \bigl(\chi_j(x_{k+1}) - \chi_j(x_k)\bigr)^2 \frac{c_k^2 + c_{k+1}^2}{2},
+\end{equation}
+where for $\chi_j$ with $|\chi_j'| \le C_1 \delta^{-1}$ on a transition zone of width $\delta$, the error weight per site is bounded by $2 \max(b_k) C_1^2 \delta^{-2} h^2 \le 2\tilde{\lambda} C_1^2 \delta^{-2}$. Applying Lemma~\ref{lem:pwl} and~\eqref{eq:discrete-ims} yields all three phases:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Strong coupling ($\lambda \in [0, 1)$):} For $\lambda = 0$, $\lambda_{\max}(H_{\mathrm{in}}^{\varepsilon_G}(0, M)) = (\frac{M-1}{2})^2$ directly. For $\lambda \in (0, 1)$, $U_{\tilde{\lambda}}(x) + \frac{(1-\tilde{\lambda})^2}{4} = \frac{1}{4}(\sqrt{1 - x^2} - \tilde{\lambda})^2 \ge 0$ vanishes at the two separated symmetric wells $x_\pm = \pm\sqrt{1 - \tilde{\lambda}^2} \in (-1, 1)$ (separated by $2\sqrt{1-\tilde{\lambda}^2} > 0$). By~\eqref{eq:W-in-global}, outside $|x_k - x_\pm| < \delta := M^{-1/3}$ we have $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) + \frac{(1-\tilde{\lambda})^2}{4} M^2 \ge c_\lambda M^{4/3} \gg M$. On each inner well $|x - x_\pm| \le 2\delta$ (discrete IMS error $O(\delta^{-2}) = O(M^{2/3})$ and $L_V h = O(M^{2/3})$), Lemma~\ref{lem:pwl} reduces to the harmonic oscillator $-\tilde{\lambda}^2\partial_x^2 + \frac{1-\tilde{\lambda}^2}{4\tilde{\lambda}^2} M^2(x - x_\pm)^2$ with ground-state energy $\frac{1}{2}\sqrt{1 - \tilde{\lambda}^2}\,M - O(M^{2/3})$. For the matching upper bound in \emph{either} parity sector $\varepsilon_G \in \{+1, -1\}$, take the disjointly supported symmetric/antisymmetric Gaussian pair $c_k := g_+(x_k) + \varepsilon_G g_-(x_k)$ with $g_\pm(x) := \eta_\pm(x)\exp(-\frac{\sqrt{1-\tilde{\lambda}^2} M}{4\tilde{\lambda}^2}(x - x_\pm)^2)$ supported strictly on $\pm x > 0$; because $g_+$ and $g_-$ have disjoint supports, both $\varepsilon_G = +1$ and $\varepsilon_G = -1$ attain the identical upper bound $\frac{1}{2}\sqrt{1 - \tilde{\lambda}^2}\,M + O(1)$. Subtracting from $\lambda_{\min}(H_{\mathrm{out}}^{\Jac})$ and dividing by $2$ gives $\frac{1}{2}(\frac{1}{2} + \frac{1}{2})\sqrt{1-\lambda^2}\,N = \frac{1}{2}\sqrt{1-\lambda^2}\,N$ for all three families, proving~\eqref{eq:phase-strong}.
+
+  \item \emph{Weak coupling ($\lambda > 1$):} Globally on $[-1, 1]$, $U_{\tilde{\lambda}}(x) = \frac{1}{4}[2(\tilde{\lambda}-1)(1-\sqrt{1-x^2}) + (1-\sqrt{1-x^2})^2] \ge \frac{\tilde{\lambda}-1}{4} x^2$ (since $1 - \sqrt{1-x^2} \ge \frac{1}{2} x^2$), so outside $|x_k| < \delta := M^{-1/3}$ we have $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) \ge \frac{\tilde{\lambda}-1}{4} M^{4/3} \gg M$. On $|x| \le 2\delta$ (IMS error $O(M^{2/3})$, $L_V h = O(M^{2/3})$), Lemma~\ref{lem:pwl} maps~\eqref{eq:Q-in} onto the parity-restricted $1\mathrm{D}$ harmonic oscillator $-\tilde{\lambda}\partial_x^2 + \frac{\tilde{\lambda}-1}{4} M^2 x^2$ on $L^2_{\varepsilon_G}(\R)$:
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item For $\SO(2n)$ and $\SO(2n+1)$ ($\varepsilon_G = +1$, even): the ground state on $L^2_{\mathrm{even}}(\R)$ is $E_0^{\mathrm{HO}} = \frac{1}{2}\sqrt{\tilde{\lambda}(\tilde{\lambda}-1)}\,M$ (matched by the sampled even Gaussian $\eta(x)\exp(-\frac{\sqrt{\tilde{\lambda}-1} M}{4\sqrt{\tilde{\lambda}}} x^2)$). Combining with $\lambda_{\min}(H_{\mathrm{out}}^{\Jac})$ and dividing by $2$ yields $\frac{1}{2}(\frac{1}{2} + \frac{1}{2})\sqrt{\lambda(\lambda-1)}\,N = \frac{1}{2}\sqrt{\lambda(\lambda-1)}\,N$.
+    \item For $\Sp(n)$ ($\varepsilon_G = -1$, odd): because Lemma~\ref{lem:pwl} enforces $\tilde{c} \in L^2_{\mathrm{odd}}(\R)$, the ground state is the \emph{first excited} Hermite eigenvalue $E_1^{\mathrm{HO}} = \frac{3}{2}\sqrt{\tilde{\lambda}(\tilde{\lambda}-1)}\,M$ (matched by the sampled odd Hermite state $\eta(x)\,x\exp(-\frac{\sqrt{\tilde{\lambda}-1} M}{4\sqrt{\tilde{\lambda}}} x^2)$). Combining with $\lambda_{\min}(H_{\mathrm{out}}^{\Jac})$ and dividing by $2$ yields $\frac{1}{2}(\frac{3}{2} + \frac{1}{2})\sqrt{\lambda(\lambda-1)}\,N = \sqrt{\lambda(\lambda-1)}\,N$, proving the exact $2\times$ splitting~\eqref{eq:phase-weak}.
+  \end{itemize}
+
+  \item \emph{Double-scaling critical window ($\lambda = 1 + s N^{-2/3}$, $s \in \R$):} Write $\tilde{\lambda} = 1 + s_M M^{-2/3}$ ($s_M = s + O(M^{-1/3})$). Globally on $[-1, 1]$, using $\frac{1}{2} x^2 \le 1 - \sqrt{1-x^2} \le x^2$ gives
+  \[
+    U_{\tilde{\lambda}}(x) \;=\; \frac{1}{4}\Bigl[\bigl(1 - \sqrt{1-x^2}\bigr)^2 + 2 s_M M^{-2/3}\bigl(1 - \sqrt{1-x^2}\bigr)\Bigr]
+    \;\ge\; \frac{1}{16} x^4 - \frac{|s_M|}{2} M^{-2/3} x^2.
+  \]
+  Choose the symmetric cutoff $x_{\mathrm{cut}} := M^{-1/4}$ (so $R_M := M^{1/3} x_{\mathrm{cut}} = M^{1/12}$) and a symmetric partition $\chi_1^2 + \chi_2^2 = 1$ with $\operatorname{supp}\chi_1 \subset [-2 x_{\mathrm{cut}}, 2 x_{\mathrm{cut}}]$, $\operatorname{supp}\chi_2 \subset \{|x| \ge x_{\mathrm{cut}}\}$, and $|\chi_j'| \le C_1 x_{\mathrm{cut}}^{-1} = C_1 M^{1/4}$.
+  \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+    \item \emph{Outer region ($|x_k| \ge M^{-1/4}$):} For $M \ge (16|s_M|)^6$, $\frac{1}{16} x_k^4 - \frac{|s_M|}{2} M^{-2/3} x_k^2 \ge \frac{1}{32} x_k^4 \ge \frac{1}{32} M^{-1}$, so~\eqref{eq:W-in-global} gives $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) \ge \frac{1}{32} M \gg M^{2/3}$.
+    \item \emph{Inner region ($|x_k| \le 2 M^{-1/4}$) lower bound:} By~\eqref{eq:discrete-ims}, the discrete IMS localization error is at most $2\tilde{\lambda} C_1^2 M^{1/2} = O(M^{1/2})$. On $|x| \le 2 M^{-1/4}$, the elementary inequalities $0 \le (1 - \sqrt{1-x^2}) - \frac{1}{2} x^2 \le \frac{1}{4} x^4$ (valid for $|x| \le \frac{1}{2}$) imply
+    \begin{align*}
+      M^2 U_{\tilde{\lambda}}(x)
+      &\;\ge\; M^2\!\left(\frac{x^4}{16} + \frac{s_M M^{-2/3}}{4} x^2\right) - \frac{|s_M|}{8} M^{4/3} x^4 \\
+      &\;\ge\; M^2\!\left(\frac{x^4}{16} + \frac{s_M M^{-2/3}}{4} x^2\right) - 2|s_M| M^{1/3},
+    \end{align*}
+    where the $s < 0$ remainder $2|s_M| M^{1/3}$ is explicitly subleading to the $O(M^{1/2})$ IMS error, and $b_k \ge \frac{\tilde{\lambda}}{h^2}\sqrt{1 - 4 M^{-1/2}}(1 - C M^{-1}) = \frac{1}{h^2}(1 - O(M^{-1/2}))$. Adding the constant shift $C_s M^{2/3}$ ($C_s := \frac{s_M^2}{4} + 1$) makes $V(x) := M^2(\frac{x^4}{16} + \frac{s_M M^{-2/3}}{4} x^2 + C_s M^{-4/3}) \ge 0$ everywhere on $[-2 M^{-1/4}, 2 M^{-1/4}]$, with Lipschitz constant $L_V = \sup_{|x|\le 2 M^{-1/4}} |V'(x)| \le M^2(2 M^{-3/4} + |s_M| M^{-11/12}) = O(M^{5/4})$, so $L_V h = O(M^{1/4}) = O(M^{-5/12}) M^{2/3}$. Rescaling $v = M^{1/3} x$ in Lemma~\ref{lem:pwl} (noting that the $-\frac{1}{6}\sum (c_{k+1}-c_k)^2$ norm term contributes $O(M^{-4/3})$ relative to the kinetic term, and $\tilde{c}_1 \in L^2_{\varepsilon_G}(\R)$) gives
+    \[
+      M^{-2/3} Q_{\mathrm{in}}(c) \;\ge\; E_{(1-\varepsilon_G)/2}\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr)\,\|c\|_2^2 - O(M^{-1/6})\|c\|_2^2.
+    \]
+    \item \emph{Matching upper bound:} Let $\varphi^{(s)} \in L^2_{\varepsilon_G}(\R)$ be the normalized ground state of $H_{\mathrm{in}}^{\mathrm{lim}}(s)|_{L^2_{\varepsilon_G}}$ (smooth and Schwartz, $|\partial_v^j \varphi^{(s)}(v)| \le C_j e^{-c|v|^3}$ by Agmon decay for $v^4/16$). Define the symmetric cutoff $\eta_M(v) := \chi_1(M^{-1/3} v)$ (supported on $|v| \le 2 M^{1/12}$, equal to $1$ on $|v| \le M^{1/12}$) and sample $c_k := (h M^{1/3})^{1/2} \eta_M(v_k)\varphi^{(s)}(v_k)$ on the symmetric grid $v_k := M^{1/3} x_k$ (mesh $\Delta v := M^{1/3} h = 2 M^{-2/3}$), which satisfies $P c = \varepsilon_G c$ identically. By Taylor's theorem for $C^4$ compactly supported functions, $(c_{k+1} - c_k)^2 / (\Delta v)^2 = (\eta_M\varphi^{(s)})'(v_{k+1/2})^2 \Delta v + O((\Delta v)^3)$, while on $|x_k| \le 2 M^{-1/4}$ we have $b_k (\Delta v)^2 = M^{2/3}(1 + O(M^{-1/2}))$ and $W_{\tilde{\lambda}, M}^{\mathrm{in}}(k) = M^{2/3}(\frac{s}{4} v_k^2 + \frac{v_k^4}{16}) + O((1+|s|)M^{1/3})$ (since $M^2 x_k^6 \le 64 M^{1/2}$ and the Schwartz tails outside $|v| \le M^{1/12}$ are $O(e^{-c M^{1/4}})$). Summing over $k$ via the midpoint Riemann-sum error $O((\Delta v)^2) = O(M^{-4/3})$ gives $\|c\|_2^2 = 1 + O(M^{-4/3})$ and $M^{-2/3} Q_{\mathrm{in}}(c) / \|c\|_2^2 = E_{(1-\varepsilon_G)/2}(H_{\mathrm{in}}^{\mathrm{lim}}(s)) + O((1+|s|)M^{-1/3})$.
+  \end{itemize}
+  Combining both bounds proves
+  \[
+    \frac{\tilde{\lambda}}{2} M^2 - \lambda_{\max}\bigl(H_{\mathrm{in}}^{\varepsilon_G}(\tilde{\lambda} M, M)\bigr)
+    \;=\; E_{(1-\varepsilon_G)/2}\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr)\, M^{2/3} + O(M^{1/2}).
+  \]
+  Combining with~\eqref{eq:out-ds}, dividing by $2$, and noting that the non-class floors of Theorem~\ref{thm:casimir} are $\Omega(N) \gg N^{2/3}$ proves~\eqref{eq:gamma-so}--\eqref{eq:gamma-sp}.
+\end{enumerate}
+
+\subsection{Critical \texorpdfstring{$\mathcal{PT}$}{PT}-Quartic Equivalence, Rigorous Large-\texorpdfstring{$|s|$}{|s|} Asymptotics, and Opposite-Side Dips}
+
+\paragraph{Critical constants and Fourier--Laplace $\mathcal{PT}$-quartic equivalence.}
+At $s = 0$, rescaling $v = 2^{2/3} x$ maps $H_{\mathrm{in}}^{\mathrm{lim}}(0) = -\partial_v^2 + \frac{v^4}{16}$ unitarily to $2^{-4/3}(-\partial_x^2 + x^4)$, giving $E_k(H_{\mathrm{in}}^{\mathrm{lim}}(0)) = 2^{-4/3} E_k(-\partial_x^2 + x^4)$ for $k \in \{0, 1\}$. On the $H_{2\mathrm{D}}^{\rad}(s)$ side, let $\psi \in \Dom(H_{2\mathrm{D}}^{\rad}(s))$ satisfy $H_{2\mathrm{D}}^{\rad}(s)\psi = E\psi$ on $L^2([0,\infty), dw)$. Since $(w-s)^2/4$ grows quadratically, $\psi$ decays super-exponentially and its Fourier--Laplace transform $\hat{\psi}(z) := \int_0^\infty e^{i z w}\psi(w)\,dw$ is entire, bounded on $\overline{\C_+}$, and lies in the Hardy space $H^2(\C_+)$. Integrating by parts on $[0, \infty)$ (with $w\psi'(0^+) = 0$ in the Friedrichs domain) gives $\int_0^\infty e^{i z w}(-\partial_w(w\partial_w\psi))\,dw = -i z^2\hat{\psi}'(z) - i z\hat{\psi}(z)$ and $\widehat{\frac{1}{4}(w-s)^2\psi}(z) = (-\frac{1}{4}\partial_z^2 + \frac{i s}{2}\partial_z + \frac{s^2}{4})\hat{\psi}(z)$, yielding
+\[
+  \left(-\frac{1}{4}\frac{d^2}{dz^2} - i\Bigl(z^2 - \frac{s}{2}\Bigr)\frac{d}{dz} - i z + \frac{s^2}{4}\right)\hat{\psi}(z) \;=\; E\,\hat{\psi}(z).
+\]
+Setting $\chi(z) := e^{i(\frac{2}{3}z^3 - s z)}\hat{\psi}(z)$ cancels both the first-derivative term and $-i z$ identically, yielding the $\mathcal{PT}$-symmetric quartic equation $(-\frac{1}{4}\partial_z^2 - z^4 + s z^2)\chi(z) = E\chi(z)$ (with $+s z^2$). On the two upper-half-plane Stokes wedges $\arg(z) \in (0, \frac{\pi}{3}) \cup (\frac{2\pi}{3}, \pi)$, $\RePart(i\frac{2}{3}z^3) = -\frac{2}{3}|z|^3\sin(3\arg z) < 0$, so $\chi$ decays super-exponentially along every ray therein, giving $\Spec(H_{2\mathrm{D}}^{\rad}(s)) \subseteq \Spec_{\mathcal{PT}}(-\frac{1}{4}\partial_z^2 - z^4 + s z^2)$. Conversely, for any $\mathcal{PT}$-symmetric eigenfunction $\chi$ decaying in those two Stokes wedges, Sibuya's uniform sectorial WKB asymptotics~\cite{Sibuya1975} on sectors of opening $\frac{\pi}{3}$ show that $\hat{\psi}(z) := e^{-i(\frac{2}{3}z^3 - s z)}\chi(z)$ cancels the growing exponential across the central anti-Stokes sector $(\frac{\pi}{3}, \frac{2\pi}{3})$ and obeys $\hat{\psi}(z) = O(|z|^{-1})$ uniformly on $\overline{\C_+}$ by Phragm\'en--Lindel\"of; hence $\hat{\psi} \in H^2(\C_+)$ and Paley--Wiener reconstruction recovers $\psi \in L^2([0,\infty), dw)$ solving $H_{2\mathrm{D}}^{\rad}(s)\psi = E\psi$ (homogeneity of the $\hat{\psi}$-ODE forces $w\psi'(0^+) = 0$). At $s = 0$, Buslaev--Grecchi~\cite{BuslaevGrecchi1993} and Jones--Mateo~\cite{JonesMateo2006} give $E_0(H_{2\mathrm{D}}^{\rad}(0)) = 2^{-4/3} E_0(-\partial_y^2 + 4y^4 - 2y)$, establishing~\eqref{eq:c-so}--\eqref{eq:c-sp}.
+
+\paragraph{Rigorous large-$|s|$ asymptotics and phase-asymmetry reversal.}
+We prove both $s \to +\infty$ and $s \to -\infty$ limits with explicit error rates (helper \texttt{orientifold\_\allowbreak asymmetry\_\allowbreak reversal\_\allowbreak algebra}):
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Weak-side limit ($s \to +\infty$):} Rescaling $v = s^{-1/4} y$ in $H_{\mathrm{in}}^{\mathrm{lim}}(s) = -\partial_v^2 + \frac{s}{4}v^2 + \frac{v^4}{16}$ gives $s^{1/2}(-\partial_y^2 + \frac{1}{4}y^2 + \frac{1}{16}s^{-3/2}y^4)$. Dropping $\frac{1}{16}s^{-3/2}y^4 \ge 0$ gives the exact lower bounds $E_0 \ge \frac{1}{2}\sqrt{s}$ and $E_1 \ge \frac{3}{2}\sqrt{s}$ for every $s > 0$, while evaluating the Rayleigh quotient on the normalized even/odd Hermite states $h_0(y) = (2\pi)^{-1/4} e^{-y^2/4}$ and $h_1(y) = (2\pi)^{-1/4} y e^{-y^2/4}$ (using $\langle y^4\rangle_{h_0} = 3$ and $\langle y^4\rangle_{h_1} = 15$) yields the explicit non-asymptotic upper bounds
+  \[
+    \frac{1}{2}\sqrt{s} \;\le\; E_0\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr) \;\le\; \frac{1}{2}\sqrt{s} + \frac{3}{16 s},
+    \qquad
+    \frac{3}{2}\sqrt{s} \;\le\; E_1\bigl(H_{\mathrm{in}}^{\mathrm{lim}}(s)\bigr) \;\le\; \frac{3}{2}\sqrt{s} + \frac{15}{16 s}.
+  \]
+  For $H_{2\mathrm{D}}^{\rad}(s) = -\partial_w(w\partial_w) + \frac{1}{4}(w - s)^2$, IMS localization to $|w - s| \le 2 s^{3/4}$ (error $O(s \cdot s^{-3/2}) = O(s^{-1/2})$; outer potential $\ge \frac{1}{4} s^{3/2} \gg \sqrt{s}$) brackets $w \in [s - 2 s^{3/4}, s + 2 s^{3/4}]$ by the harmonic oscillator $-s(1 \mp 2 s^{-1/4})\partial_w^2 + \frac{1}{4}(w - s)^2$, and testing a cutoff Gaussian centered at $w = s$ gives $E_0(H_{2\mathrm{D}}^{\rad}(s)) = \frac{1}{2}\sqrt{s} + O(s^{1/4})$. Hence $\Gamma_{\SO}(s) = \frac{1}{2}\sqrt{s} + O(s^{1/4})$ whereas $\Gamma_{\Sp}(s) = \sqrt{s} + O(s^{1/4})$ as $s \to +\infty$.
+
+  \item \emph{Strong-side limit ($s \to -\infty$, $|s| = -s \to +\infty$):} For $H_{2\mathrm{D}}^{\rad}(s) - \frac{s^2}{4} = -\partial_w(w\partial_w) + \frac{|s|}{2} w + \frac{w^2}{4}$, dropping $\frac{w^2}{4} \ge 0$ gives the exact Laguerre lower bound $\frac{1}{\sqrt{2}}\sqrt{|s|}$, while evaluating on the normalized Laguerre ground state $\psi_s(w) := (2|s|)^{1/4} e^{-\sqrt{|s|/2}\,w}$ (for which $\int_0^\infty \frac{w^2}{4}\psi_s(w)^2\,dw = \frac{1}{4|s|}$) gives the explicit non-asymptotic enclosure
+  \[
+    \frac{1}{\sqrt{2}}\sqrt{|s|} \;\le\; E_0\bigl(H_{2\mathrm{D}}^{\rad}(s)\bigr) - \frac{s^2}{4} \;\le\; \frac{1}{\sqrt{2}}\sqrt{|s|} + \frac{1}{4|s|}
+    \qquad (\forall\, s < 0).
+  \]
+  For $H_{\mathrm{in}}^{\mathrm{lim}}(s) + \frac{s^2}{4} = -\partial_v^2 + \frac{1}{16}(v^2 - 2|s|)^2$ (symmetric double well with minima at $v_\pm := \pm\sqrt{2|s|}$), apply a $3$-piece IMS partition isolating $|v - v_\pm| \le 2|s|^{1/8}$ from the outer/barrier region $|v - v_\pm| \ge |s|^{1/8}$ (IMS error $O(|s|^{-1/4})$; outside potential $\ge c|s|^{5/4} \gg \sqrt{|s|}$). On $|v - v_+| \le 2|s|^{1/8}$, $(v + v_+)^2 \ge 8|s|(1 - C|s|^{-3/8})$, so $\frac{1}{16}(v^2 - 2|s|)^2 \ge \frac{|s|}{2}(1 - C|s|^{-3/8})(v - v_+)^2$, giving the lower bound $E_0(H_{\mathrm{in}}^{\mathrm{lim}}(s)) + \frac{s^2}{4} \ge \frac{1}{\sqrt{2}}\sqrt{|s|} - O(|s|^{1/8})$ (and hence the same lower bound for $E_1 > E_0$). For the matching upper bound on \emph{both} $E_0$ and $E_1$, place the cutoff Gaussian $\psi_\pm(v) := \chi_\pm(v)\exp(-\frac{\sqrt{|s|}}{2\sqrt{2}}(v - v_\pm)^2)$ strictly inside $\pm v > 0$ (width $|s|^{1/8}$); because $\operatorname{supp}(\psi_+)$ and $\operatorname{supp}(\psi_-)$ are disjoint, both $\psi_+ + \psi_- \in L^2_{\mathrm{even}}(\R)$ and $\psi_+ - \psi_- \in L^2_{\mathrm{odd}}(\R)$ share the identical Rayleigh quotient $\frac{1}{\sqrt{2}}\sqrt{|s|} + O(|s|^{-1/4})$. Canceling $\pm\frac{s^2}{4}$ proves $\Gamma_{\SO}(s) = \frac{1}{\sqrt{2}}\sqrt{|s|} + O(|s|^{1/8})$ and $\Gamma_{\Sp}(s) = \frac{1}{\sqrt{2}}\sqrt{|s|} + O(|s|^{1/8})$ as $s \to -\infty$, establishing the exact strong:weak phase-asymmetry reversal from $\sqrt{2}:1$ ($\SO$) to $1:\sqrt{2}$ ($\Sp$).
+\end{itemize}
+
+Finally, our $65$-digit infinite-dimensional Bazley--Temple verifier (Section~6, Table~\ref{tab:double-scaling}) certifies strictly in interval arithmetic that $c_{\Sp}/c_{\SO} \in [2.0795263658, 2.0795263659] > 2$, $\Gamma_{\Sp}(1)/\Gamma_{\SO}(1) \in [2.3165748128, 2.3165748129] > c_{\Sp}/c_{\SO}$, $\Gamma_{\SO}(3/10) \le 0.4962662853 < \frac{1}{2} < 0.5035061213 \le c_{\SO}$, and $\Gamma_{\Sp}(-1) \le 0.9970381940 < 1 < 1.0470542546 \le c_{\Sp}$. Comparing the asymptotic class gaps against Theorem~\ref{thm:casimir} gives the three exact critical windows via helper \texttt{critical\_\allowbreak window\_\allowbreak exact\_\allowbreak boundaries\_\allowbreak BCD}, completing the proof of Theorem~\ref{thm:orientifold}.
+
+\section{Adjoint Non-Class Ceiling, \texorpdfstring{$\mathrm{Sp}(n)$}{Sp(n)} Level Crossing, and \texorpdfstring{$2\mathrm{D}$}{2D} Transfer (Proof of Theorem~\ref{thm:crossing})}
+
+\subsection{Exact Negative-Dimension-Dual Adjoint Dirichlet Energy and Schwinger--Dyson}
+
+Consider the vector-valued observable $F_{\adj}(U) := \frac{1}{2}(U - U^\dagger) \in \g$ (for $\SO(N)$, $U^\dagger = U^T \in \R^{N\times N}$; for $\Sp(n)$, $U \in \U(2n)$ with $U^T J U = J$ implies $J (U^\dagger)^T J^T = U$, so $F_{\adj}(U) \in \spalg(n)$). For every class function $g \in L^2_{\class}(G, \mu_{G,\beta})$ and every $V \in G$, $\int_G g(U) F_{\adj}(U)\,d\mu = V(\int_G g(U) F_{\adj}(U)\,d\mu)V^{-1}$; since the adjoint representation $\g$ of a semisimple compact Lie group ($\SO(N)$ for $N \ge 3$, $\Sp(n)$ for $n \ge 1$) has zero invariant subspace ($\g^G = \{0\}$), every component of $F_{\adj}$ lies strictly in $L^2_{\class}(G, \mu_{G,\beta})^\perp$.
+
+For each basis element $E_\alpha \in \g$ ($E_\alpha^\dagger = -E_\alpha$, $\|E_\alpha\|_{\HS}^2 = 1$), we have $L_{E_\alpha} F_{\adj}(U) = \frac{1}{2}(U E_\alpha + E_\alpha U^\dagger)$ and therefore
+\begin{align}\label{eq:grad-Fadj-raw}
+  \sum_{\alpha=1}^{\dim G} \|L_{E_\alpha} F_{\adj}(U)\|_{\HS}^2
+  &\;=\; \frac{1}{4}\sum_{\alpha=1}^{\dim G}\Bigl(2 + 2\RePart\Tr(E_\alpha^\dagger U^\dagger E_\alpha U^\dagger)\Bigr) \nonumber\\
+  &\;=\; \frac{1}{2}\Bigl(\dim G - \sum_{\alpha=1}^{\dim G}\RePart\Tr(E_\alpha U^\dagger E_\alpha U^\dagger)\Bigr).
+\end{align}
+We evaluate the quadratic Casimir contraction $\sum_\alpha E_\alpha A E_\alpha$ explicitly for every $A \in \C^{N\times N}$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{On $\so(N)$:} Using the orthonormal basis $E_{ab} = \frac{1}{\sqrt{2}}(e_{ab} - e_{ba})$ ($1 \le a < b \le N$),
+  \[
+    \sum_{a < b} E_{ab} A E_{ab}
+    \;=\; \frac{1}{4}\sum_{a, b = 1}^N (e_{ab} - e_{ba}) A (e_{ab} - e_{ba})
+    \;=\; \frac{1}{2}\bigl(A^T - (\Tr A) I_N\bigr).
+  \]
+  Setting $A = U^T$ (with $U U^T = I_N$) gives $\sum_\alpha \Tr(E_\alpha U^T E_\alpha U^T) = \frac{1}{2}(N - (\Tr U)^2)$. Plugging into~\eqref{eq:grad-Fadj-raw} with $\dim\SO(N) = \frac{N(N-1)}{2}$ yields $\frac{1}{4}(N(N-2) + (\Tr U)^2)$.
+  \item \emph{On $\spalg(n)$ ($N = 2n$):} The projection $P_{\spalg}(M) = \frac{1}{2}(M - J M^T J^T)$ onto $\spalg(n) \subset \mathfrak{u}(2n)$ (with $J^T = -J$, $J^2 = -I_{2n}$) implies that for any Hermitian-orthogonal basis of $\spalg(n)$,
+  \[
+    \sum_{\alpha=1}^{n(2n+1)} E_\alpha A E_\alpha
+    \;=\; -\frac{1}{2}\bigl((\Tr A) I_{2n} + J A^T J^T\bigr).
+  \]
+  Setting $A = U^\dagger$ (using $J (U^\dagger)^T J^T = U$ and $\Tr U^\dagger = \RePart\Tr U \in \R$) gives
+  \[
+    \sum_{\alpha=1}^{n(2n+1)} \RePart\Tr(E_\alpha U^\dagger E_\alpha U^\dagger) \;=\; -\frac{1}{2}\bigl((\RePart\Tr U)^2 + 2n\bigr).
+  \]
+  Combining this with~\eqref{eq:grad-Fadj-raw} and $\dim\Sp(n) = n(2n+1) = \frac{N(N+1)}{2}$ yields $\frac{1}{4}(N(N+2) + (\RePart\Tr U)^2)$, establishing~\eqref{eq:E-adj-exact}.
+\end{itemize}
+
+For the denominator $\mathbb{E}_{G,\beta}[\|F_{\adj}(U)\|_{\HS}^2]$, observe that $\|F_{\adj}(U)\|_{\HS}^2 = \frac{1}{4}\Tr((U - U^\dagger)^\dagger(U - U^\dagger)) = 2\sum_{a=1}^n \sin^2\theta_a = \|\nabla_G \RePart\Tr U\|_{\HS}^2$ identically. Applying integration by parts for $\calL_{G,\beta}$ to $f(U) = \RePart\Tr(U)$ (which satisfies $-\Delta_G \RePart\Tr U = C_2(\mathbf{fund})\RePart\Tr U = \frac{N \mp 1}{2}\RePart\Tr U$) gives the exact finite-$N$ Schwinger--Dyson identity
+\begin{align*}
+  \beta\,\mathbb{E}_{G,\beta}\bigl[\|F_{\adj}(U)\|_{\HS}^2\bigr]
+  &\;=\; \beta\,\mathbb{E}_{G,\beta}\bigl[\|\nabla_G \RePart\Tr U\|_{\HS}^2\bigr] \\
+  &\;=\; \mathbb{E}_{G,\beta}\bigl[-\Delta_G \RePart\Tr U\bigr]
+  \;=\; \frac{N \mp 1}{2}\,\mathbb{E}_{G,\beta}\bigl[\RePart\Tr U\bigr].
+\end{align*}
+Substituting this identity and~\eqref{eq:E-adj-exact} into $\lambda_1^{\mathrm{non\text{-}class}}(G; \beta) \le \mathbb{E}[\|\nabla F_{\adj}\|_{\HS}^2] / \mathbb{E}[\|F_{\adj}\|_{\HS}^2]$ proves~\eqref{eq:nonclass-finiteN}.
+
+\subsection{Planar Limit and Unconditional \texorpdfstring{$\mathrm{Sp}(n)$}{Sp(n)} Level Crossing}
+
+Under $\beta = \frac{\lambda}{2} N$ ($n = \frac{N}{2} + O(1)$), writing the symmetrized empirical measure $\nu_n := \frac{1}{2n}\sum_{a=1}^n (\delta_{\theta_a} + \delta_{-\theta_a}) \in \mathcal{P}_{\mathrm{even}}(S^1)$ rewrites the Weyl log-density as
+\begin{align*}
+  \beta\RePart\Tr U + 2\ln|\Delta_G(\theta)|
+  &\;=\; \frac{N^2}{2}\!\left(\lambda\int_{-\pi}^\pi \cos\theta\,d\nu_n(\theta) + \iint_{\theta \ne \phi}\ln\Bigl|2\sin\frac{\theta-\phi}{2}\Bigr|\,d\nu_n(\theta)\,d\nu_n(\phi)\right) \\
+  &\quad + O(N\ln N),
+\end{align*}
+precisely half of the unitary Gross--Witten--Wadia energy functional~\cite{GrossWitten1980,Wadia1980}, whose unique maximizer on $\mathcal{P}(S^1)$ is even. Hence by standard logarithmic potential theory (or the exact Toeplitz--Hankel determinant factorization of Baik--Rains~\cite{BaikRains2001} and planar equivalence of Cicuta~\cite{Cicuta1982}), $\frac{1}{N^2}\ln Z_G(\frac{\lambda}{2} N) \to \frac{1}{2} F_{\GWW}(\lambda)$, where $F_{\GWW}(\lambda) = \frac{\lambda^2}{4}$ for $\lambda \in [0, 1]$ and $\lambda - \frac{3}{4} - \frac{1}{2}\ln\lambda$ for $\lambda > 1$. Since $\lambda \mapsto \frac{1}{N^2}\ln Z_G(\frac{\lambda}{2} N)$ is convex and $F_{\GWW}$ is $C^2$ everywhere (including across the third-order transition at $\lambda = 1$), Griffiths's lemma gives
+\[
+  \lim_{N\to\infty}\frac{1}{N}\mathbb{E}_{G, \frac{\lambda}{2}N}[\RePart\Tr U] \;=\; F'_{\GWW}(\lambda) \;=\; \begin{cases} \frac{\lambda}{2}, & \lambda \in [0, 1], \\ 1 - \frac{1}{2\lambda}, & \lambda > 1. \end{cases}
+\]
+Furthermore, our Theorem~\ref{thm:orientifold} immediately controls the variance without external concentration assumptions: for every $\lambda \ne 1$, $\lambda_1^{\class}(G; \frac{\lambda}{2}N) = \Theta(N)$, so the Poincar\'e inequality on $L^2_{\class}$ gives
+\[
+  \Var_{G, \frac{\lambda}{2}N}(\RePart\Tr U)
+  \;\le\; \frac{\mathbb{E}[\|\nabla_G \RePart\Tr U\|_{\HS}^2]}{\lambda_1^{\class}(G; \frac{\lambda}{2}N)}
+  \;=\; \frac{(N \mp 1)\,\mathbb{E}[\RePart\Tr U]}{\lambda N\,\lambda_1^{\class}(G; \frac{\lambda}{2}N)}
+  \;=\; O\!\left(\frac{1}{\lambda}\right) \;=\; O(1),
+\]
+and at $\lambda = 1$, $\lambda_1^{\class} = \Theta(N^{2/3})$ gives $\Var(\RePart\Tr U) = O(N^{1/3}) \ll N^2$. Thus $\frac{1}{N^2}\mathbb{E}[(\RePart\Tr U)^2] \to (F'_{\GWW}(\lambda))^2$ for every $\lambda > 0$. Inserting this into~\eqref{eq:nonclass-finiteN} yields~\eqref{eq:nonclass-ceiling} (noting continuity at $\lambda = 0$, where $\lambda_1^{\mathrm{non\text{-}class}} \le C_2(\mathbf{fund}) = \frac{N\mp 1}{2}$, giving $\frac{1}{2}$).
+
+Comparing~\eqref{eq:nonclass-ceiling} against~\eqref{eq:phase-weak} for $\lambda > 1$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+  \item For $\Sp(n)$: $\frac{8\lambda^2 - 4\lambda + 1}{8(2\lambda - 1)} < \sqrt{\lambda(\lambda - 1)}$ holds if and only if
+  \[
+    P_{\Sp}(\lambda) := 64\lambda(\lambda - 1)(2\lambda - 1)^2 - (8\lambda^2 - 4\lambda + 1)^2 = 192\lambda^4 - 448\lambda^3 + 288\lambda^2 - 56\lambda - 1 > 0
+  \]
+  (helper \texttt{sp\_\allowbreak level\_\allowbreak crossing\_\allowbreak polynomial\_\allowbreak exact}). Since $P_{\Sp}(1) = -25 < 0$, $P_{\Sp}(\frac{71}{50}) < 0 < P_{\Sp}(\frac{143}{100})$, $P_{\Sp}'(\lambda) > 0$ on $[\frac{71}{50}, \frac{143}{100}]$, and $16 P_{\Sp}(\frac{3+t}{2}) = 192 t^4 + 1408 t^3 + 3456 t^2 + 3008 t + 368 > 0$ for every $t \ge 0$ (\texttt{sp\_\allowbreak level\_\allowbreak crossing\_\allowbreak positive\_\allowbreak above\_\allowbreak three\_\allowbreak halves}), $P_{\Sp}$ has a unique root $\lambda_\times^{\Sp} = 1.427429532861\ldots \in (\frac{71}{50}, \frac{143}{100})$ above $1$ and stays strictly positive for all $\lambda > \lambda_\times^{\Sp}$, proving~\eqref{eq:sp-crossing}. Since $(8\lambda^2 - 4\lambda + 1) - 4\lambda(2\lambda - 1) = 1$ (\texttt{sp\_\allowbreak full\_\allowbreak to\_\allowbreak class\_\allowbreak half\_\allowbreak limit\_\allowbreak algebra}), the upper bound in~\eqref{eq:sp-crossing} converges to $\frac{1}{2}$ as $\lambda \to \infty$.
+  \item For $\SO(N)$: writing $\lambda = 1 + t$ ($t \ge 0$), $(8\lambda^2 - 4\lambda + 1)^2 - 16\lambda(\lambda - 1)(2\lambda - 1)^2 = 64 t^3 + 144 t^2 + 104 t + 25 > 0$ for every $t \ge 0$ (\texttt{so\_\allowbreak non\_\allowbreak crossing\_\allowbreak all\_\allowbreak weak\_\allowbreak coupling}), so the adjoint ceiling never crosses $\frac{1}{2}\sqrt{\lambda(\lambda - 1)}$.
+\end{itemize}
+
+\subsection{\texorpdfstring{$2\mathrm{D}$}{2D} Open-Boundary Gauge-Invariant Transfer}
+
+On $\Lambda_L^2 = [0, L]^2$ ($L \ge 1$), fix the middle-row axial-gauge spanning tree $T_{\mathrm{mid}}$ consisting of all horizontal links on row $r_0 := \lfloor L/2\rfloor$ together with all vertical links (setting $U_e = I_N$ on $e \in T_{\mathrm{mid}}$). Every gauge-invariant function $f$ on $G^{E(\Lambda_L^2)}$ reduces to a function $\tilde{f}(W_1, \dots, W_{L^2})$ of $L^2$ i.i.d.\ single-plaquette variables $W_p \sim \mu_{G,\beta}$, whose product spectral gap is $\lambda_1^{\full}(G; \beta)$. By bi-invariance of $\|\cdot\|_{\HS}$ on $G$, each column of $L$ plaquettes splits into an upper half of height $h_+ := \lceil L/2\rceil$ and a lower half of height $h_- := \lfloor L/2\rfloor \le h_+$; applying Cauchy--Schwarz along each half-column yields the exact tree weight bound $\sum_{j=0}^{h_+-1} w_j \|X_j\|_{\HS}^2$ with $w_j = \sum_{m=j+1}^{h_+} m \le \frac{1}{2} h_+(h_+ + 1)$ (\texttt{axial\_\allowbreak gauge\_\allowbreak middle\_\allowbreak row\_\allowbreak transfer\_\allowbreak exact}), proving $\lambda_1^{\mathrm{gauge\text{-}inv}}(\Lambda_L^2; G; \beta) \ge \frac{2}{h_+(h_+ + 1)}\lambda_1^{\full}(G; \beta)$ for all $G \in \{\SO(2n), \SO(2n+1), \Sp(n)\}$, establishing Theorem~\ref{thm:crossing}(3). Note that $c_L = \frac{2}{h_+(h_+ + 1)} \sim \frac{8}{L^2}$ vanishes as $L \to \infty$, so this transfer is fixed-$L$ large-$N$ and not volume-uniform.
+
+\section{Infinite-Dimensional Bazley--Temple Certification, Lean Scope, and Open Problems}
+
+All analytical proofs in this paper reside in Sections~2--5. To eliminate computational, discretization, and algebraic errors in the quantitative constants and finite-$n$ tables, the companion MIT repository supplies three auxiliary verification layers:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Zero-float $65$-digit Bazley--Temple verifier} (\texttt{scripts/\allowbreak verify\_\allowbreak zero\_\allowbreak float.py}, audited to $\mathrm{AST}=(0,0,0)$): Generating \texttt{certificates/\allowbreak cycle45\_\allowbreak certificates.json} (45-digit stored enclosures), the verifier represents $H_{\mathrm{in}}^{\mathrm{lim}}(s)$ in both even ($E_0$) and odd ($E_1$) orthonormal Hermite bases ($B = 2$), $H_{2\mathrm{D}}^{\rad}(s)$ in orthonormal Laguerre bases ($B = 2$), $H_{\BG}(0)$ in the full Hermite basis ($B = 4$), and $H_{\mathrm{out}}^{\Jac}(\tilde{\lambda} M, M)$ in orthonormal Jacobi bases ($B = 1$). Every Rayleigh--Ritz bound $\mu$ and exact infinite-dimensional residual $\delta = \|Hc - \mu c\|_2/\|c\|_2$ is a finite sum evaluated in $65$-digit directed-rounded \texttt{mpmath.iv}. Rigorous lower bounds $b \le E_1(H)$ are certified without truncation loopholes via completion-of-the-square identities~\cite{Temple1928} (\texttt{temple\_\allowbreak completion\_\allowbreak of\_\allowbreak square\_\allowbreak odd\_\allowbreak and\_\allowbreak even}) for $s \ge 0$ (even/odd Hermite), $s \le 2$ (Laguerre), and $H_{\BG}(0)$ ($b = 7/4$); via Cholesky-preconditioned Bazley intermediate operators~\cite{Bazley1959,ReedSimonIV1978} with interval Gershgorin and $LDL^T$ Sylvester inertia for $s < 0$ (Hermite) and $s > 2$ (Laguerre); and via exact interval Sturm inertia on the folded $n \times n$ tridiagonal $H_{\mathrm{in}}^{\varepsilon_G}$ paired with an exact nonnegative PSD tail-projection lower bound $P_{\ge R}(\frac{\tilde{\beta}^2}{4} x) P_{\ge R} \ge 0$ on $H_{\mathrm{out}}^{\Jac}$. Tables~\ref{tab:double-scaling}--\ref{tab:finite-n} are rounded half-to-even directly from the certified JSON (text citations show $12$ truncated digits so the $8$/$10$-digit table rounding is visibly consistent; Table~\ref{tab:finite-n} evaluates at $\beta = \frac{\lambda}{2} M_G$ normalized by $M_G^\alpha$ so all three families share the identical $1$-body parameter $\tilde{\beta} = \lambda M_G$, differing from $\beta = \frac{\lambda}{2} N$ only by the $O(M_G^{-1})$ shift $M_G/N = 1 \mp 1/N$).
+  \item \emph{Matrix, intertwining, Casimir, and level-crossing test suite} (\texttt{tests/\allowbreak test\_\allowbreak cycle45.py}, $38/38$ \texttt{pytest -W error} passed): checks the Witten potential and exact Schwinger--Dyson identities on random non-diagonal $\SO(N)$ and $\Sp(n)$ matrices, the exact parity-resolved $\su(2)$--Jacobi duality, $\SO(4)$ $\mathrm{O}(4)$-odd class-sector elimination, $\SO(2)$ exact $2$-fold degeneracy, and simple excited continuum for $n \in \{2,4,7,12\}$, the parity-projected integral intertwining kernels $\RePart\calT$ and $\ImPart\calT$ via Gauss--Jacobi quadrature and FFT, the angular pushforward norms $\le 4$ and Casimir trichotomy ($C_2(\adj), C_2(\Lambda^2_0), C_2(\std)$), the exact negative-dimension-dual adjoint Dirichlet energy~\eqref{eq:E-adj-exact}, and the $2\mathrm{D}$ middle-row axial-gauge bound with non-Abelian $\Ad(U)$ twists on $\SO(5)$ and $\Sp(2)$.
+  \item \emph{Pure-\texttt{Init} Lean~4.36.0 helpers} (\texttt{lean/\allowbreak SOSp\allowbreak GWW\allowbreak Exact\allowbreak Gap.lean}): $19$ elementary $\N/\Z$ algebraic helper lemmas (compiling in $\approx 3.5\,\mathrm{s}$ with warnings treated as errors and zero external dependencies, audited via \texttt{lean/\allowbreak Audit\allowbreak Axioms.lean} to depend exclusively on \texttt{propext} and \texttt{Quot.sound}, with zero \texttt{Classical.\allowbreak choice} and zero \texttt{sorryAx}). These helpers check only the discrete algebraic identities cited in Sections~2--5; all functional-analytic, Lie-theoretic, and spectral proofs reside in the manuscript and the $65$-digit Bazley--Temple verifier (Table~\ref{tab:lean-map}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified infinite-dimensional Bazley--Temple enclosures ($65$-digit \texttt{mpmath.iv}, rounded half-to-even to $10$ decimal places from \texttt{cycle45\_certificates.json}) for the dual double-scaling curves $\Gamma_{\SO}(s)$ and $\Gamma_{\Sp}(s)$ and their ratio $\Gamma_{\Sp}(s)/\Gamma_{\SO}(s)$. Certified radii satisfy $\le 6.5 \times 10^{-28}$ across every row (down to $9.6 \times 10^{-36}$).}
+\label{tab:double-scaling}
+\footnotesize
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$s$ & $E_0(H_{\mathrm{in}}^{\mathrm{lim}})$ & $E_1(H_{\mathrm{in}}^{\mathrm{lim}})$ & $E_0(H_{2\mathrm{D}}^{\rad})$ & $\Gamma_{\SO}(s)$ & $\Gamma_{\Sp}(s)$ & $\Gamma_{\Sp}/\Gamma_{\SO}$ \\
+\midrule
+$-3$ & $-1.1695713305$ & $-1.0856962519$ & $3.5482952520$ & $1.1893619607$ & $1.2312995001$ & $1.03526054$ \\
+$-2$ & $-0.2995213674$ & $0.0463710822$ & $2.1020223887$ & $0.9012505106$ & $1.0741967355$ & $1.19189584$ \\
+$-3/2$ & $-0.0430448664$ & $0.4893526930$ & $1.5546414886$ & $0.7557983111$ & $1.0219970908$ & $1.35220875$ \\
+$-1$ & $0.1472351401$ & $0.8722611979$ & $1.1218151901$ & $0.6345251651$ & $0.9970381940$ & $1.57131387$ \\
+$-1/2$ & $0.2969675303$ & $1.2083664545$ & $0.8005125230$ & $0.5487400266$ & $1.0044394888$ & $1.83044691$ \\
+$-3/10$ & $0.3490400840$ & $1.3320886249$ & $0.7022737828$ & $0.5256569334$ & $1.0171812038$ & $1.93506666$ \\
+$0$ & $0.4208049745$ & $1.5079012412$ & $0.5862072682$ & $0.5035061213$ & $1.0470542547$ & $2.07952637$ \\
+$3/10$ & $0.4863239302$ & $1.6733459081$ & $0.5062086404$ & $0.4962662853$ & $1.0897772742$ & $2.19595267$ \\
+$1/2$ & $0.5271218991$ & $1.7785322958$ & $0.4718719882$ & $0.4994969436$ & $1.1252021420$ & $2.25267072$ \\
+$1$ & $0.6209270298$ & $2.0259661642$ & $0.4462657500$ & $0.5335963899$ & $1.2361159571$ & $2.31657481$ \\
+$3/2$ & $0.7053823346$ & $2.2544754442$ & $0.4914725727$ & $0.5984274537$ & $1.3729740085$ & $2.29430318$ \\
+$2$ & $0.7825872853$ & $2.4672982525$ & $0.5813304574$ & $0.6819588714$ & $1.5243143550$ & $2.23519983$ \\
+$3$ & $0.9206648830$ & $2.8553027192$ & $0.7843076702$ & $0.8524862766$ & $1.8198051947$ & $2.13470321$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified finite-$n$ normalized class spectral gaps $\lambda_1^{\class}(G; \frac{\lambda}{2} M_G) / M_G^\alpha$ ($\alpha = 2/3$ at $\lambda = 1$, $\alpha = 1$ for $\lambda \ne 1$) via folded tridiagonal Sturm inertia and infinite-dimensional Jacobi Temple enclosures (rounded half-to-even to $8$ decimal places). Asymptotic limits: $\sqrt{3}/4 \approx 0.43301270$ ($\lambda = 1/2$, all three; $\lambda = 3/2$, $\SO$), $\sqrt{3}/2 \approx 0.86602540$ ($\lambda = 3/2$, $\Sp$), $\sqrt{2}/2 \approx 0.70710678$ ($\lambda = 2$, $\SO$), $\sqrt{2} \approx 1.41421356$ ($\lambda = 2$, $\Sp$), and $c_{\SO} \approx 0.50350612$ vs.\ $c_{\Sp} \approx 1.04705425$ ($\lambda = 1$).}
+\label{tab:finite-n}
+\footnotesize
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+$\lambda$ & $n$ & $\SO(2n)$ ($D_n$) & $\SO(2n+1)$ ($B_n$) & $\Sp(n)$ ($C_n$) & Normalized $\Sp/\SO(2n)$ \\
+\midrule
+$1/2$ & $4$ & $0.39849896$ & $0.40474657$ & $0.44340383$ & $1.112685$ \\
+$1/2$ & $10$ & $0.43105836$ & $0.43135043$ & $0.43190053$ & $1.001954$ \\
+$1/2$ & $20$ & $0.43265904$ & $0.43267680$ & $0.43269330$ & $1.000079$ \\
+\midrule
+$1$ & $4$ & $0.52064866$ & $0.51906430$ & $1.09501571$ & $2.103176$ \\
+$1$ & $10$ & $0.51193089$ & $0.51163507$ & $1.07439216$ & $2.098705$ \\
+$1$ & $20$ & $0.50863260$ & $0.50854446$ & $1.06458941$ & $2.093042$ \\
+\midrule
+$3/2$ & $4$ & $0.41955289$ & $0.41769884$ & $0.95383533$ & $2.273457$ \\
+$3/2$ & $10$ & $0.42762596$ & $0.42822922$ & $0.91250578$ & $2.133888$ \\
+$3/2$ & $20$ & $0.43194544$ & $0.43200073$ & $0.89287328$ & $2.067097$ \\
+\midrule
+$2$ & $4$ & $0.69661407$ & $0.69938322$ & $1.49258162$ & $2.142623$ \\
+$2$ & $10$ & $0.70595815$ & $0.70607316$ & $1.45210945$ & $2.056934$ \\
+$2$ & $20$ & $0.70683998$ & $0.70685324$ & $1.43451071$ & $2.029470$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Artifact map linking Sections~2--6 to the $19$ pure-\texttt{Init} Lean~4.36.0 algebraic helper lemmas (\texttt{lean/SOSpGWWExactGap.lean}) and computational checks.}
+\label{tab:lean-map}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.8cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+Paper Result & Pure-\texttt{Init} Lean~4.36.0 Helper Lemmas (19 total) & Python / Interval Artifacts \\
+\midrule
+Theorem~\ref{thm:duality} (Parity-resolved duality) &
+\texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak SO\_\allowbreak even}, \texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak SO\_\allowbreak odd}, \texttt{fermi\_\allowbreak sea\_\allowbreak sum\_\allowbreak rule\_\allowbreak Sp}, \texttt{negative\_\allowbreak dimension\_\allowbreak rank\_\allowbreak shift\_\allowbreak duality}, \texttt{parity\_\allowbreak involution\_\allowbreak sign\_\allowbreak flip\_\allowbreak exact}, \texttt{folded\_\allowbreak lmg\_\allowbreak boundary\_\allowbreak trace\_\allowbreak cancellation}, \texttt{unitary\_\allowbreak jacobi\_\allowbreak zero\_\allowbreak linear\_\allowbreak N\_\allowbreak cancellation}, \texttt{so\_\allowbreak even\_\allowbreak odd\_\allowbreak class\_\allowbreak sector\_\allowbreak strict\_\allowbreak dominance} &
+\texttt{test\_\allowbreak exact\_\allowbreak parity\_\allowbreak resolved\_\allowbreak su2\_\allowbreak jacobi\_\allowbreak duality}, \texttt{test\_\allowbreak parity\_\allowbreak projected\_\allowbreak integral\_\allowbreak intertwining\_\allowbreak kernel}, \texttt{test\_\allowbreak so4\_\allowbreak odd\_\allowbreak class\_\allowbreak sector\_\allowbreak exact\_\allowbreak elimination} \\
+\addlinespace[3pt]
+Theorem~\ref{thm:casimir} (Casimir floor trichotomy) &
+\texttt{root\_\allowbreak lattice\_\allowbreak casimir\_\allowbreak trichotomy}, \texttt{critical\_\allowbreak window\_\allowbreak exact\_\allowbreak boundaries\_\allowbreak BCD} &
+\texttt{test\_\allowbreak angular\_\allowbreak pushforward\_\allowbreak and\_\allowbreak casimir\_\allowbreak so}, \texttt{test\_\allowbreak angular\_\allowbreak pushforward\_\allowbreak and\_\allowbreak lambda2\_\allowbreak casimir\_\allowbreak sp} \\
+\addlinespace[3pt]
+Theorem~\ref{thm:orientifold} (Orientifold splitting) &
+\texttt{lmg\_\allowbreak global\_\allowbreak concavity\_\allowbreak sum\_\allowbreak identity}, \texttt{discrete\_\allowbreak ibp\_\allowbreak and\_\allowbreak simpson\_\allowbreak L2}, \texttt{orientifold\_\allowbreak asymmetry\_\allowbreak reversal\_\allowbreak algebra}, \texttt{temple\_\allowbreak completion\_\allowbreak of\_\allowbreak square\_\allowbreak odd\_\allowbreak and\_\allowbreak even} &
+Bazley--Temple $65$-digit enclosures (Tables~\ref{tab:double-scaling}--\ref{tab:finite-n}) \\
+\addlinespace[3pt]
+Theorem~\ref{thm:crossing} (Level crossing \& $2\mathrm{D}$ transfer) &
+\texttt{sp\_\allowbreak level\_\allowbreak crossing\_\allowbreak polynomial\_\allowbreak exact}, \texttt{sp\_\allowbreak level\_\allowbreak crossing\_\allowbreak positive\_\allowbreak above\_\allowbreak three\_\allowbreak halves}, \texttt{so\_\allowbreak non\_\allowbreak crossing\_\allowbreak all\_\allowbreak weak\_\allowbreak coupling}, \texttt{sp\_\allowbreak full\_\allowbreak to\_\allowbreak class\_\allowbreak half\_\allowbreak limit\_\allowbreak algebra}, \texttt{axial\_\allowbreak gauge\_\allowbreak middle\_\allowbreak row\_\allowbreak transfer\_\allowbreak exact} &
+$65$-digit root $\lambda_\times^{\Sp}$, \texttt{test\_\allowbreak exact\_\allowbreak adjoint\_\allowbreak dirichlet\_\allowbreak energy\_\allowbreak so/sp}, \texttt{test\_\allowbreak 2d\_\allowbreak axial\_\allowbreak gauge\_\allowbreak middle\_\allowbreak row\_\allowbreak nonabelian\_\allowbreak ad\_\allowbreak twists} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open Problems}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \emph{Exact location of the $\Sp(n)$ level crossing:} Theorem~\ref{thm:crossing}(2) proves that the class-to-non-class crossing $\lambda_c^{\Sp}$ lies strictly inside $[\frac{2+\sqrt{5}}{4}, \lambda_\times^{\Sp}] \approx [1.059017, 1.427430]$. Determining the exact large-$n$ limit of $\lambda_1^{\mathrm{non\text{-}class}}(\Sp(n); \lambda n)/(2n)$ (and in particular whether $\lambda_1^{\mathrm{non\text{-}class}}/(2n) \to \frac{1}{2}\lambda$ or whether $\Lambda^2_0$ modes yield an even tighter crossing point) remains open.
+  \item \emph{Exact large-$N$ spectral gap of $\SU(N)$ in the strong-coupling phase $\lambda \in [0, 1)$:} While $\U(N)$, $\SO(N)$, and $\Sp(n)$ decouple into free fermions, the unimodularity constraint $\sum \theta_a \in 2\pi\Z$ couples all $N$ fermions on $\SU(N)$. Does $\lambda_1^{\class}(\SU(N); \lambda N)/N \to \sqrt{1 - \lambda^2}$ on $[0, 1)$?
+  \item \emph{Volume-uniform $2\mathrm{D}$ periodic tori, weak-coupling LSI, and $4\mathrm{D}$ lattice Yang--Mills:} Theorem~\ref{thm:crossing}(3) applies to $2\mathrm{D}$ open-boundary boxes with the explicit fixed-$L$ factor $c_L \sim 8/L^2$; establishing volume-uniform spectral gaps on periodic $2\mathrm{D}$ tori $\mathbb{T}_L^2$, weak-coupling log-Sobolev inequalities for $\lambda > 1$, or higher-dimensional ($d \ge 3$) lattice Yang--Mills spectral-gap bounds remains wide open.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{Dyson1962}
+F.~J.~Dyson, \emph{A Brownian-motion model for the eigenvalues of a random matrix}, J.\ Math.\ Phys.\ \textbf{3} (1962), 1191--1198.
+
+\bibitem{MenottiOnofri1981}
+P.~Menotti and E.~Onofri, \emph{The action of $\mathrm{SU}(N)$ lattice gauge theory in terms of the heat kernel on the group manifold}, Nucl.\ Phys.\ B \textbf{190} (1981), 288--300.
+
+\bibitem{MinahanPolychronakos1993}
+J.~A.~Minahan and A.~P.~Polychronakos, \emph{Equivalence of two-dimensional QCD and the $c = 1$ matrix model}, Phys.\ Lett.\ B \textbf{312} (1993), 155--165, \texttt{hep-th/9303153}.
+
+\bibitem{Douglas1995}
+M.~R.~Douglas, \emph{Conformal field theory techniques in large $N$ Yang--Mills theory}, in \emph{Strings, Conformal Models and Topological Field Theories}, NATO ASI Ser.\ C, Vol.~436, Plenum Press, New York, 1995, \texttt{hep-th/9311130}.
+
+\bibitem{LevyMaida2010}
+T.~L\'evy and M.~Ma\"ida, \emph{Central limit theorem for the heat kernel measure on the unitary group}, J.\ Funct.\ Anal.\ \textbf{259} (2010), 3163--3204, \texttt{arXiv:0905.3282}.
+
+\bibitem{GrossWitten1980}
+D.~J.~Gross and E.~Witten, \emph{Possible third-order phase transition in the large-$N$ lattice gauge theory}, Phys.\ Rev.\ D \textbf{21} (1980), 446--453.
+
+\bibitem{Wadia1980}
+S.~R.~Wadia, \emph{$N = \infty$ phase transition in a class of exactly soluble model lattice gauge theories}, Phys.\ Lett.\ B \textbf{93} (1980), 403--410.
+
+\bibitem{Mkrtchyan1981}
+R.~L.~Mkrtchyan, \emph{The equivalence of $\mathrm{Sp}(2N)$ and $\mathrm{SO}(-2N)$ gauge theories}, Phys.\ Lett.\ B \textbf{105} (1981), 174--176.
+
+\bibitem{Cicuta1982}
+G.~M.~Cicuta, \emph{Topological expansion for $\mathrm{SO}(N)$ and $\mathrm{Sp}(2N)$ gauge theories}, Lett.\ Nuovo Cimento \textbf{35} (1982), 87--92.
+
+\bibitem{CvitanovicKennedy1982}
+P.~Cvitanovi\'c and A.~D.~Kennedy, \emph{Spinors in negative dimensions}, Phys.\ Scr.\ \textbf{26} (1982), 5--14.
+
+\bibitem{BaikRains2001}
+J.~Baik and E.~M.~Rains, \emph{Algebraic aspects of increasing subsequences}, Duke Math.\ J.\ \textbf{109} (2001), 1--65.
+
+\bibitem{UnsalYaffe2006}
+M.~\"Unsal and L.~G.~Yaffe, \emph{(In)validity of large $N$ orientifold equivalence}, Phys.\ Rev.\ D \textbf{74} (2006), 105019, \texttt{hep-th/0608180}.
+
+\bibitem{LipkinMeshkovGlick1965}
+H.~J.~Lipkin, N.~Meshkov, and A.~J.~Glick, \emph{Validity of many-body approximation methods for a solvable model (I): Exact solutions and perturbation theory}, Nucl.\ Phys.\ \textbf{62} (1965), 188--198.
+
+\bibitem{Razavy1980}
+M.~Razavy, \emph{An exactly soluble Schr\"odinger equation with a bistable potential}, Am.\ J.\ Phys.\ \textbf{48} (1980), 285--288.
+
+\bibitem{Turbiner1988}
+A.~V.~Turbiner, \emph{Quasi-exactly-solvable problems and $\mathfrak{sl}(2)$ algebra}, Commun.\ Math.\ Phys.\ \textbf{118} (1988), 467--474.
+
+\bibitem{UlyanovZaslavskii1992}
+V.~V.~Ulyanov and O.~B.~Zaslavskii, \emph{New methods in the theory of quantum spin systems}, Phys.\ Rep.\ \textbf{216} (1992), 179--251.
+
+\bibitem{Sibuya1975}
+Y.~Sibuya, \emph{Global Theory of a Second Order Linear Ordinary Differential Equation with a Polynomial Coefficient}, North-Holland Mathematics Studies, Vol.~18, North-Holland, Amsterdam, 1975.
+
+\bibitem{BuslaevGrecchi1993}
+V.~Buslaev and V.~Grecchi, \emph{Equivalence of unstable anharmonic oscillators and double wells}, J.\ Phys.\ A: Math.\ Gen.\ \textbf{26} (1993), 5541--5549.
+
+\bibitem{JonesMateo2006}
+H.~F.~Jones and J.~Mateo, \emph{Equivalent Hermitian Hamiltonian for the non-Hermitian $-x^4$ potential}, Phys.\ Rev.\ D \textbf{73} (2006), 085002.
+
+\bibitem{Temple1928}
+G.~Temple, \emph{The theory of Rayleigh's principle as applied to continuous systems}, Proc.\ R.\ Soc.\ Lond.\ A \textbf{119} (1928), 276--293.
+
+\bibitem{Bazley1959}
+N.~W.~Bazley, \emph{Lower bounds for eigenvalues with application to the helium atom}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{45} (1959), 850--853.
+
+\bibitem{ReedSimonIV1978}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics, Vol.~IV: Analysis of Operators}, Academic Press, New York, 1978.
+
+\bibitem{ShenZhuZhu2023}
+H.~Shen, R.~Zhu, and X.~Zhu, \emph{Large $N$ limit of the $O(N)$ linear sigma model via stochastic quantization}, Ann.\ Probab.\ \textbf{50} (2022), 131--202; and \emph{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, Commun.\ Math.\ Phys.\ \textbf{400} (2023), 805--851.
+
+\bibitem{CaoNissimSheffield2025}
+S.~Cao, R.~Nissim, and S.~Sheffield, \emph{Mass gap for $2\mathrm{D}$ $\mathrm{SU}(N)$ lattice Yang--Mills in the 't~Hooft regime}, arXiv:2502.18229 (2025).
+
+\bibitem{Nissim2025}
+R.~Nissim, \emph{Area law for $2\mathrm{D}$ lattice Yang--Mills theory in the 't~Hooft regime}, arXiv:2505.07512 (2025).
+
+\bibitem{PiazzaShen2026}
+J.~Piazza and H.~Shen, \emph{Log-Sobolev inequality for $2\mathrm{D}$ $\mathrm{SU}(N)$ lattice gauge theory at all couplings}, arXiv:2610.35286 (2026).
+
+\bibitem{ErikssonSOSpStatic}
+L.~Eriksson, \emph{Exact All-Coupling $\mathrm{SO}(N)$ and $\mathrm{Sp}(n)$ Lattice Yang--Mills Theory: Center-Symmetry Confinement-vs.-Breaking Dichotomy, Exact Andreief Free-Energy Enclosures, and Bakry--\'Emery Negative-Dimension Duality}, AIRR.SCIENCE record \texttt{ARR-2026-4H9P2DKGFK8ZZ9SM} (2026).
+
+\bibitem{ErikssonCycle43}
+L.~Eriksson, \emph{Volume-Uniform Exponential Mixing Collapse, Non-Abelian Bianchi Dimensional Jump, and Weak-Coupling Large-$N$ Decay for Multi-Plaquette $d$-Dimensional $\mathrm{SU}(N)$ Wilson Lattice Yang--Mills Theory}, AIRR.SCIENCE record \texttt{ARR-2026-1EK8XY3VEJ9J78K0} (2026).
+
+\bibitem{ErikssonCycle44}
+L.~Eriksson, \emph{Exact $\mathfrak{su}(2)$--Jacobi Duality, Sharp Spectral Gap Across the Gross--Witten--Wadia Phase Transition, and Exponential $\mathrm{U}(N)$ vs.\ $\mathrm{SU}(N)$ Mixing Dichotomy for Lattice Yang--Mills Langevin Dynamics}, AIRR.SCIENCE record \texttt{ARR-2026-73TNVYHJW6988ADN} (2026).
+\end{thebibliography}
+
+\end{document}

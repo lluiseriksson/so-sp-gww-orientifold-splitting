@@ -1,0 +1,21 @@
+import SOSpGWWExactGap
+
+#print axioms SOSpGWWExactGap.fermi_sea_sum_rule_SO_even
+#print axioms SOSpGWWExactGap.fermi_sea_sum_rule_SO_odd
+#print axioms SOSpGWWExactGap.fermi_sea_sum_rule_Sp
+#print axioms SOSpGWWExactGap.negative_dimension_rank_shift_duality
+#print axioms SOSpGWWExactGap.parity_involution_sign_flip_exact
+#print axioms SOSpGWWExactGap.folded_lmg_boundary_trace_cancellation
+#print axioms SOSpGWWExactGap.root_lattice_casimir_trichotomy
+#print axioms SOSpGWWExactGap.critical_window_exact_boundaries_BCD
+#print axioms SOSpGWWExactGap.lmg_global_concavity_sum_identity
+#print axioms SOSpGWWExactGap.discrete_ibp_and_simpson_L2
+#print axioms SOSpGWWExactGap.orientifold_asymmetry_reversal_algebra
+#print axioms SOSpGWWExactGap.temple_completion_of_square_odd_and_even
+#print axioms SOSpGWWExactGap.sp_level_crossing_polynomial_exact
+#print axioms SOSpGWWExactGap.sp_level_crossing_positive_above_three_halves
+#print axioms SOSpGWWExactGap.so_non_crossing_all_weak_coupling
+#print axioms SOSpGWWExactGap.sp_full_to_class_half_limit_algebra
+#print axioms SOSpGWWExactGap.unitary_jacobi_zero_linear_N_cancellation
+#print axioms SOSpGWWExactGap.axial_gauge_middle_row_transfer_exact
+#print axioms SOSpGWWExactGap.so_even_odd_class_sector_strict_dominance
